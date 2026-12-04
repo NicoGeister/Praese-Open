@@ -995,6 +995,15 @@ body.on-cover {
   height: 136px;
   border-radius: 34px;
 }
+.f5.has-hero {
+  width: 66%;
+}
+.f5 .hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 46px rgba(10, 70, 140, 0.42));
+}
 @keyframes bob {
   50% {
     transform: translateY(-12px);
@@ -5439,7 +5448,7 @@ const constellation =
       .slice(0, 4)
       .map((src, i) => `<div class="float f${i + 1}">${icon(src, 'xl')}</div>`)
       .join('')}
-    <div class="float f5"><span class="ico ico-hero"><img src="images/dl-logo.png" alt=""></span></div></div></div>`;
+    <div class="float f5${s.hero ? ' has-hero' : ''}">${s.hero ? `<img class="hero-img" src="${s.hero}" alt="" decoding="async">` : '<span class="ico ico-hero"><img src="images/dl-logo.png" alt=""></span>'}</div></div></div>`;
 /* artifact / concept icons for `kinds` and `skills`: a built-in key (spec, ticket, story, review, task, project, epic) or an image URL */
 const svg24 = p =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -6160,7 +6169,7 @@ Object.assign(LAYOUTS, {
       .slice(0, 4)
       .map((src, i) => `<div class="float f${i + 1}">${icon(src, 'xl')}</div>`)
       .join('')}
-    <div class="float f5"><span class="ico ico-hero"><img src="images/dl-logo.png" alt=""></span></div></div></div></div></div>`
+    <div class="float f5${s.hero ? ' has-hero' : ''}">${s.hero ? `<img class="hero-img" src="${s.hero}" alt="" decoding="async">` : '<span class="ico ico-hero"><img src="images/dl-logo.png" alt=""></span>'}</div></div></div></div></div>`
 });
 Object.assign(LAYOUTS, {
   /* With steps, reveal the left column first, then the right column and hint. */
@@ -7937,7 +7946,7 @@ const OK='<b style="color:var(--teal)">';
 const AS='<b style="color:var(--red)">';
 const SLIDES=[
   {layout:'cover',
-   icons:['images/apps/geo-globe.svg','images/apps/geo-flag.svg','images/apps/geo-trophy.svg','images/apps/geo-map.svg'],
+   icons:['images/apps/geo-globe.svg','images/apps/geo-flag.svg','images/apps/geo-trophy.svg','images/apps/geo-map.svg'],hero:'images/earth.png',
    de:{eyebrow:'Portfolio-Projekt · Check-in',title:'<em>GeoQuest</em>',lead:'Für Quiz-Fans bauen wir ein kurzes Hauptstädte-Quiz im Browser, damit sie ihr Geografiewissen in fünf Minuten testen und ausbauen können.',facts:['1 / 1 / 2 / 1 Minuten'],cta:'Präsentation starten'},
    en:{eyebrow:'Portfolio project · Check-in',title:'<em>GeoQuest</em>',lead:'For quiz enthusiasts we build a short browser-based capitals quiz so that they can test and grow their geography knowledge in five minutes.',facts:['1 / 1 / 2 / 1 minutes'],cta:'Start presentation'}},
 
