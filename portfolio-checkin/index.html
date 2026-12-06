@@ -95,7 +95,7 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 .hero-foot b { color: var(--ink); }
 .hero-foot .sep { width: 4px; height: 4px; border-radius: 50%; background: #C9C5BA; }
 .hero-art { position: relative; height: 600px; }
-.mapcard { position: absolute; right: 0; top: 40px; width: 720px; padding: 14px; border-radius: 28px; background: rgba(255,255,255,.7); box-shadow: var(--shadow), 0 0 0 1px var(--line); backdrop-filter: blur(6px); }
+.mapcard { position: absolute; right: 0; top: 0; width: 720px; padding: 14px; border-radius: 28px; background: rgba(255,255,255,.7); box-shadow: var(--shadow), 0 0 0 1px var(--line); backdrop-filter: blur(6px); }
 .map { position: relative; width: 100%; aspect-ratio: 1000 / 437.4; border-radius: 18px; background: linear-gradient(180deg, #EEF8FB, #DDEFF6); overflow: hidden; }
 .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map .land path { stroke: #fff; stroke-width: .6; stroke-linejoin: round; }
@@ -112,7 +112,7 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 @keyframes spin { to { rotate: 360deg; } }
 .mapcard .legend { display: flex; gap: 16px; padding: 12px 6px 2px; font-size: 12px; font-weight: 600; color: var(--mute); }
 .legend span { display: flex; align-items: center; gap: 6px; } .legend i { width: 10px; height: 10px; border-radius: 50%; }
-.qcard { position: absolute; left: -10px; bottom: -6px; width: 330px; padding: 18px; border-radius: 22px; background: #fff; box-shadow: 0 30px 50px -20px rgba(17,40,50,.45), 0 0 0 1px var(--line); animation: bob 4s ease-in-out infinite; }
+.qcard { position: absolute; left: -10px; bottom: -34px; width: 330px; padding: 18px; border-radius: 22px; background: #fff; box-shadow: 0 30px 50px -20px rgba(17,40,50,.45), 0 0 0 1px var(--line); animation: bob 4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 .qtop { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--mute); }
 .qbar { height: 6px; margin: 9px 0 12px; border-radius: 99px; background: #EEF0F2; overflow: hidden; } .qbar b { display: block; width: 30%; height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue)); }
@@ -296,6 +296,31 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 .slide.active .confetti i { animation: fall var(--t) cubic-bezier(.3,.6,.6,1) var(--dl) both; }
 @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(780px) translateX(var(--x)) rotate(var(--r)); } }
 
+
+/* language flags */
+.lang { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #fff; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+.lang button { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 9px 0 6px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 12px; font-weight: 800; color: var(--mute); cursor: pointer; transition: background .2s; }
+.lang button svg { width: 30px; height: 20px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+.lang button.on { background: var(--ink); color: #fff; }
+.lang button:not(.on):hover { background: #F1EFE9; }
+/* cover gate */
+.btn.reset { border-color: #CFCAC0; box-shadow: 0 5px 0 #CFCAC0; color: #4B5157; font-size: 16px; padding: 0 20px; }
+#startBtn .ul { display: none; }
+body.unlocked #startBtn .lk { display: none; } body.unlocked #startBtn .ul { display: inline; }
+body:not(.unlocked) #startBtn { background: #C9CDD0; box-shadow: 0 5px 0 #A9AEB2; cursor: not-allowed; }
+button.opt { border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; transition: transform .12s, background .2s; }
+button.opt:hover { transform: translateY(-1px); background: #EEF1F2; color: var(--ink); }
+.opt.bad { background: var(--coral-l); color: #B23A2E; box-shadow: inset 0 0 0 2px var(--coral); }
+.opt.bad::after { content: '✗'; margin-left: auto; font-weight: 800; }
+body.unlocked .qcard .opt:not(.ok) { opacity: .45; }
+.gmsg { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--mute); }
+.gmsg span { display: none; } .gmsg .m0 { display: inline; }
+.gmsg.wrong .m0, .gmsg.right .m0 { display: none; } .gmsg.wrong .m1 { display: inline; color: var(--coral); } .gmsg.right .m2 { display: inline; color: var(--teal-d); }
+.qcard .xpflash { opacity: 0; transform: scale(.4); transition: all .4s cubic-bezier(.2,1.6,.4,1); }
+body.unlocked .qcard .xpflash { opacity: 1; transform: none; }
+.shake { animation: shake .45s !important; }
+@keyframes shake { 20%, 60% { translate: -8px 0; } 40%, 80% { translate: 8px 0; } }
+html[lang=de] .quad.q-test::after { content: 'NÄCHSTER TEST'; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .pop { opacity: 1; } }
 </style>
 </head>
@@ -305,35 +330,37 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 <header class="topbar">
   <div class="brand"><span class="globe">🌍</span><span>Geo<b>Quest</b></span></div>
   <div class="route" id="route"><span class="fill" id="routeFill"></span>
-    <div class="stop" data-l="1"><i>1</i><span>Idea &amp; target group</span></div>
-    <div class="stop" data-l="2"><i>2</i><span>Key hypotheses</span></div>
-    <div class="stop" data-l="3"><i>3</i><span>Current state</span></div>
-    <div class="stop" data-l="4"><i>4</i><span>Next steps</span></div>
+    <div class="stop" data-l="1"><i>1</i><span data-de="Idee &amp;amp; Zielgruppe">Idea &amp; target group</span></div>
+    <div class="stop" data-l="2"><i>2</i><span data-de="Kernhypothesen">Key hypotheses</span></div>
+    <div class="stop" data-l="3"><i>3</i><span data-de="Aktueller Stand">Current state</span></div>
+    <div class="stop" data-l="4"><i>4</i><span data-de="Nächste Schritte">Next steps</span></div>
   </div>
   <div class="xp"><div class="xp-top"><span id="xpLevel">Level 1 of 4</span><em id="xpVal">0 XP</em></div><div class="xp-bar"><b id="xpBar"></b></div></div>
+  <div class="lang" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button><button type="button" data-lang="de" title="Deutsch"><svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>DE</span></button></div>
   <div class="timer" id="timer"><span class="ic">⏱</span><div><b id="tClock">0:00</b><small id="tRec">≈ 5 min total</small></div></div>
 </header>
 
 <!-- 1 · TITLE -->
 <section class="slide s-hero" data-level="0" data-label="Start">
   <div>
-    <div class="overline pop">PORTFOLIO CHECK-IN · AI SOFTWARE ENGINEERING</div>
-    <h1 class="hero-h pop">GeoQuest –<br>Discover the<br><em>World</em></h1>
-    <p class="hero-sub pop">A geography quiz web app for quiz enthusiasts: short rounds, instant feedback and visible progress.</p>
-    <div class="btns pop"><button class="btn fill" type="button" data-go="2">Start the journey <span>→</span></button><a class="btn outline" href="https://miro.com/app/board/uXjVEU-H9NM=/" target="_blank" rel="noopener">Open Miro board</a></div>
-    <div class="hero-foot pop"><b>Nico Geister</b><span class="sep"></span>Digitale Leute School<span class="sep"></span>Level 1 of 4</div>
+    <div class="overline pop" data-de="PORTFOLIO-CHECK-IN · AI SOFTWARE ENGINEERING">PORTFOLIO CHECK-IN · AI SOFTWARE ENGINEERING</div>
+    <h1 class="hero-h pop" data-de="GeoQuest –&lt;br&gt;Entdecke die&lt;br&gt;&lt;em&gt;Welt&lt;/em&gt;">GeoQuest –<br>Discover the<br><em>World</em></h1>
+    <p class="hero-sub pop" data-de="Eine Geografie-Quiz-Web-App für Quiz-Fans: kurze Runden, sofortiges Feedback und sichtbarer Fortschritt.">A geography quiz web app for quiz enthusiasts: short rounds, instant feedback and visible progress.</p>
+    <div class="btns pop"><button class="btn fill" type="button" id="startBtn"><span class="lk" data-de="🔒 Erst das Quiz lösen">🔒 Solve the quiz first</span><span class="ul" data-de="Reise starten →">Start the journey →</span></button><a class="btn outline" href="https://miro.com/app/board/uXjVEU-H9NM=/" target="_blank" rel="noopener" data-de="Miro-Board öffnen">Open Miro board</a><button class="btn outline reset" type="button" id="resetBtn" data-de="↺ Level zurücksetzen">↺ Reset level</button></div>
+    <div class="hero-foot pop" data-de="&lt;b&gt;Nico Geister&lt;/b&gt;&lt;span class=&quot;sep&quot;&gt;&lt;/span&gt;Digitale Leute School&lt;span class=&quot;sep&quot;&gt;&lt;/span&gt;Level 1 von 4"><b>Nico Geister</b><span class="sep"></span>Digitale Leute School<span class="sep"></span>Level 1 of 4</div>
   </div>
   <div class="hero-art">
     <div class="mapcard pop">
       <div class="map" id="heroMap"></div>
-      <div class="legend"><span><i style="background:var(--teal)"></i>Known</span><span><i style="background:var(--coral)"></i>Missed</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--blue)"></i>Open</span><span><i style="background:#A3ACB3"></i>Locked</span></div>
+      <div class="legend"><span data-de="&lt;i style=&quot;background:var(--teal)&quot;&gt;&lt;/i&gt;Gewusst"><i style="background:var(--teal)"></i>Known</span><span data-de="&lt;i style=&quot;background:var(--coral)&quot;&gt;&lt;/i&gt;Verpasst"><i style="background:var(--coral)"></i>Missed</span><span data-de="&lt;i style=&quot;background:#fff;box-shadow:inset 0 0 0 2px var(--blue)&quot;&gt;&lt;/i&gt;Offen"><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--blue)"></i>Open</span><span data-de="&lt;i style=&quot;background:#A3ACB3&quot;&gt;&lt;/i&gt;Gesperrt"><i style="background:#A3ACB3"></i>Locked</span></div>
       <div class="compass"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 3l5 17-5 17-5-17z" fill="#E9ECEE"/><path d="M20 3l5 17H15z" fill="#FF6B5B"/><circle cx="20" cy="20" r="3" fill="#111"/></svg></div>
     </div>
-    <div class="qcard pop">
-      <div class="qtop"><span>QUESTION 3 OF 10</span><span>⭐ 2</span></div>
+    <div class="qcard pop" id="gate">
+      <div class="qtop"><span data-de="🔑 SCHALTE DIE REISE FREI">🔑 UNLOCK THE JOURNEY</span><span>⭐ 0 → 1</span></div>
       <div class="qbar"><b></b></div>
-      <p class="qq">What is the capital of Australia? 🇦🇺</p>
-      <div class="opts"><span class="opt"><em>A</em>Sydney</span><span class="opt ok"><em>B</em>Canberra</span><span class="opt"><em>C</em>Melbourne</span><span class="opt"><em>D</em>Perth</span></div>
+      <p class="qq" data-de="Was ist die Hauptstadt von Australien? 🇦🇺">What is the capital of Australia? 🇦🇺</p>
+      <div class="opts"><button type="button" class="opt"><em>A</em>Sydney</button><button type="button" class="opt" data-ok><em>B</em>Canberra</button><button type="button" class="opt"><em>C</em>Melbourne</button><button type="button" class="opt"><em>D</em>Perth</button></div>
+      <p class="gmsg" id="gmsg"><span class="m0" data-de="Wähle die richtige Antwort, um zu starten.">Pick the right answer to start.</span><span class="m1" data-de="Nicht ganz, versuch es nochmal! 🙈">Not quite, try again! 🙈</span><span class="m2" data-de="Richtig! Reise freigeschaltet 🎉 Weiter mit →">Correct! Journey unlocked 🎉 Use → to go on</span></p>
       <span class="xpflash">+10 XP</span>
     </div>
   </div>
@@ -341,169 +368,169 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 
 <!-- 2 · LEVEL 1 -->
 <section class="slide" data-level="1" data-label="Idea & target group">
-  <div class="kicker pop">Level 1 · Idea &amp; target group <span class="t">≈ 1 min</span></div>
-  <h2 class="pop">Why GeoQuest, and <em>for whom?</em></h2>
+  <div class="kicker pop" data-de="Level 1 · Idee &amp;amp; Zielgruppe &lt;span class=&quot;t&quot;&gt;≈ 1 Min&lt;/span&gt;">Level 1 · Idea &amp; target group <span class="t">≈ 1 min</span></div>
+  <h2 class="pop" data-de="Warum GeoQuest, und &lt;em&gt;für wen?&lt;/em&gt;">Why GeoQuest, and <em>for whom?</em></h2>
   <div class="quest">
     <svg class="quest-route" viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 26 C 200 -10, 300 40, 500 14 S 800 -4, 1000 26" fill="none" stroke="rgba(17,17,17,.2)" stroke-width="2.5" stroke-dasharray="6 8"/></svg>
-    <div class="card station pop"><span class="spin">📍</span><span class="num">STOP 1</span>
-      <h3>The problem</h3>
+    <div class="card station pop"><span class="spin">📍</span><span class="num" data-de="STOPP 1">STOP 1</span>
+      <h3 data-de="Das Problem">The problem</h3>
       <ul class="clean">
-        <li data-e="📚">Learning capitals feels like homework: monotonous lists, knowledge fades fast</li>
-        <li data-e="🔁">Quiz sites: repetitive questions, wrong difficulty, intrusive ads</li>
-        <li data-e="❓">No feedback: you never learn why you were wrong</li>
+        <li data-e="📚" data-de="Hauptstädte lernen fühlt sich an wie Hausaufgaben: monotone Listen, Wissen verblasst schnell">Learning capitals feels like homework: monotonous lists, knowledge fades fast</li>
+        <li data-e="🔁" data-de="Quiz-Seiten: wiederholte Fragen, falsche Schwierigkeit, nervige Werbung">Quiz sites: repetitive questions, wrong difficulty, intrusive ads</li>
+        <li data-e="❓" data-de="Kein Feedback: Man erfährt nie, warum man falsch lag">No feedback: you never learn why you were wrong</li>
       </ul></div>
-    <div class="card station pop"><span class="spin">🧭</span><span class="num">STOP 2</span>
-      <h3>For whom?</h3>
-      <div class="segs"><span class="seg"><i>🎓</i>Students</span><span class="seg"><i>🧠</i>General-knowledge adults</span><span class="seg"><i>✈️</i>Travellers</span><span class="seg"><i>🍎</i>Teachers</span><span class="seg hot"><i>🏆</i>Quiz enthusiasts</span></div>
-      <span class="stamp">Beachhead<small>segment</small></span>
+    <div class="card station pop"><span class="spin">🧭</span><span class="num" data-de="STOPP 2">STOP 2</span>
+      <h3 data-de="Für wen?">For whom?</h3>
+      <div class="segs"><span class="seg" data-de="&lt;i&gt;🎓&lt;/i&gt;Schüler &amp;amp; Studierende"><i>🎓</i>Students</span><span class="seg" data-de="&lt;i&gt;🧠&lt;/i&gt;Allgemeinwissen-Fans"><i>🧠</i>General-knowledge adults</span><span class="seg" data-de="&lt;i&gt;✈️&lt;/i&gt;Reisende"><i>✈️</i>Travellers</span><span class="seg" data-de="&lt;i&gt;🍎&lt;/i&gt;Lehrkräfte"><i>🍎</i>Teachers</span><span class="seg hot" data-de="&lt;i&gt;🏆&lt;/i&gt;Quiz-Fans"><i>🏆</i>Quiz enthusiasts</span></div>
+      <span class="stamp" data-de="Beachhead&lt;small&gt;Segment&lt;/small&gt;">Beachhead<small>segment</small></span>
       <ul class="clean">
-        <li data-e="🎯">Want entertainment + a real challenge</li>
-        <li data-e="🍻">Prepare for trivia nights</li>
-        <li data-e="⏱️">Play in short breaks (5–10 min, commute, evening)</li>
+        <li data-e="🎯" data-de="Wollen Unterhaltung + echte Herausforderung">Want entertainment + a real challenge</li>
+        <li data-e="🍻" data-de="Bereiten sich auf Quizabende vor">Prepare for trivia nights</li>
+        <li data-e="⏱️" data-de="Spielen in kurzen Pausen (5–10 Min, Pendeln, abends)">Play in short breaks (5–10 min, commute, evening)</li>
       </ul></div>
-    <div class="card station pop"><span class="spin">🏆</span><span class="num">STOP 3</span>
-      <h3>The job to be done</h3>
-      <p class="jtbd">Help me build and reinforce my geography knowledge in a fun, structured way that fits my pace, so I can confidently know countries &amp; capitals and see my progress.</p></div>
+    <div class="card station pop"><span class="spin">🏆</span><span class="num" data-de="STOPP 3">STOP 3</span>
+      <h3 data-de="Der Job to be Done">The job to be done</h3>
+      <p class="jtbd" data-de="Hilf mir, mein Geografiewissen spielerisch und strukturiert in meinem Tempo aufzubauen und zu festigen, damit ich Länder &amp;amp; Hauptstädte sicher kenne und meinen Fortschritt sehe.">Help me build and reinforce my geography knowledge in a fun, structured way that fits my pace, so I can confidently know countries &amp; capitals and see my progress.</p></div>
   </div>
-  <div class="oneliner pop"><span class="tag">ONE-LINER</span><p>For <b>quiz enthusiasts</b> we build a <b>short, playful geography quiz with instant feedback</b>, so that they actually remember what they learn and come back to improve.</p></div>
-  <div class="foot-note pop"><b>Why worth solving:</b> active recall + immediate correction makes knowledge stick, and quiz fans already play daily.</div>
+  <div class="oneliner pop"><span class="tag">ONE-LINER</span><p data-de="Für &lt;b&gt;Quiz-Fans&lt;/b&gt; bauen wir ein &lt;b&gt;kurzes, spielerisches Geografie-Quiz mit sofortigem Feedback&lt;/b&gt;, damit sie sich das Gelernte wirklich merken und wiederkommen, um besser zu werden.">For <b>quiz enthusiasts</b> we build a <b>short, playful geography quiz with instant feedback</b>, so that they actually remember what they learn and come back to improve.</p></div>
+  <div class="foot-note pop" data-de="&lt;b&gt;Warum es sich lohnt:&lt;/b&gt; aktives Abrufen + sofortige Korrektur lässt Wissen hängen bleiben, und Quiz-Fans spielen ohnehin täglich."><b>Why worth solving:</b> active recall + immediate correction makes knowledge stick, and quiz fans already play daily.</div>
 </section>
 
 <!-- 3 · LEVEL 2 OVERVIEW -->
 <section class="slide" data-level="2" data-label="Key hypotheses">
-  <div class="kicker pop">Level 2 · Key hypotheses <span class="t">≈ 30 sec</span></div>
-  <h2 class="pop">24 hypotheses, <em>mapped by risk</em></h2>
+  <div class="kicker pop" data-de="Level 2 · Kernhypothesen &lt;span class=&quot;t&quot;&gt;≈ 30 Sek&lt;/span&gt;">Level 2 · Key hypotheses <span class="t">≈ 30 sec</span></div>
+  <h2 class="pop" data-de="24 Hypothesen, &lt;em&gt;nach Risiko sortiert&lt;/em&gt;">24 hypotheses, <em>mapped by risk</em></h2>
   <div class="s3">
     <div class="card amap pop">
       <div class="grid2" id="amap">
-        <div class="quad" style="left:0;top:0;width:40%;height:40%">Plan / Approach</div>
-        <div class="quad q-test" style="left:40%;top:0;width:60%;height:40%">Evaluate / Investigate</div>
-        <div class="quad" style="left:0;top:40%;width:40%;height:60%;display:flex;align-items:flex-end">Defer / Postpone</div>
-        <div class="quad" style="left:40%;top:40%;width:60%;height:60%;display:flex;align-items:flex-end">Generate / Discover</div>
+        <div class="quad" style="left:0;top:0;width:40%;height:40%" data-de="Planen / Angehen">Plan / Approach</div>
+        <div class="quad q-test" style="left:40%;top:0;width:60%;height:40%" data-de="Bewerten / Untersuchen">Evaluate / Investigate</div>
+        <div class="quad" style="left:0;top:40%;width:40%;height:60%;display:flex;align-items:flex-end" data-de="Zurückstellen">Defer / Postpone</div>
+        <div class="quad" style="left:40%;top:40%;width:60%;height:60%;display:flex;align-items:flex-end" data-de="Erkunden / Entdecken">Generate / Discover</div>
         <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><line x1="40%" y1="0" x2="40%" y2="100%" stroke="rgba(17,17,17,.15)" stroke-width="2" stroke-dasharray="5 5"/><line x1="0" y1="40%" x2="100%" y2="40%" stroke="rgba(17,17,17,.15)" stroke-width="2" stroke-dasharray="5 5"/></svg>
       </div>
-      <div class="axis-x"><span>← certain</span><span>uncertain →</span></div>
-      <div class="axis-y"><span>critical →</span><span>← unimportant</span></div>
+      <div class="axis-x"><span data-de="← sicher">← certain</span><span data-de="unsicher →">uncertain →</span></div>
+      <div class="axis-y"><span data-de="kritisch →">critical →</span><span data-de="← unwichtig">← unimportant</span></div>
     </div>
     <div>
       <div class="log" id="log"></div>
-      <div class="log-note pop"><span class="chip assume">Risk = importance × uncertainty</span><span class="chip test">All still assumptions · none validated yet</span></div>
+      <div class="log-note pop"><span class="chip assume" data-de="Risiko = Wichtigkeit × Unsicherheit">Risk = importance × uncertainty</span><span class="chip test" data-de="Alles noch Annahmen · nichts validiert">All still assumptions · none validated yet</span></div>
     </div>
   </div>
 </section>
 
 <!-- 4 · LEVEL 2 TOP 3 -->
 <section class="slide" data-level="2" data-label="Key hypotheses">
-  <div class="kicker pop">Level 2 · Key hypotheses <span class="t">≈ 30 sec</span></div>
-  <h2 class="pop">My 3 boss levels, <em>focus D1</em></h2>
+  <div class="kicker pop" data-de="Level 2 · Kernhypothesen &lt;span class=&quot;t&quot;&gt;≈ 30 Sek&lt;/span&gt;">Level 2 · Key hypotheses <span class="t">≈ 30 sec</span></div>
+  <h2 class="pop" data-de="Meine 3 Boss-Level, &lt;em&gt;Fokus D1&lt;/em&gt;">My 3 boss levels, <em>focus D1</em></h2>
   <div class="boss">
     <div class="card bc pop">
-      <div class="bc-top"><span class="bc-id F">F1</span><div><b>Build</b><small>Feasibility</small></div></div>
-      <div class="hpbar">RISK 20<span><b style="width:80%"></b></span></div>
-      <p class="believe">A functional MVP can be built by one beginner developer within 12 weeks.</p>
-      <div class="tc"><div><span>Test</span>2-week technical spike (React, TypeScript, Supabase) with a full quiz flow</div><div><span>Measure</span>Acceptance criteria met, actual hours vs. remaining effort</div><div><span>If it fails</span>Cut scope, simplify architecture, get help</div></div>
-      <div class="foot"><span class="chip assume dot">Assumption · not tested yet</span></div>
+      <div class="bc-top"><span class="bc-id F">F1</span><div data-de="&lt;b&gt;Bauen&lt;/b&gt;&lt;small&gt;Feasibility&lt;/small&gt;"><b>Build</b><small>Feasibility</small></div></div>
+      <div class="hpbar" data-de="RISIKO 20&lt;span&gt;&lt;b style=&quot;width:80%&quot;&gt;&lt;/b&gt;&lt;/span&gt;">RISK 20<span><b style="width:80%"></b></span></div>
+      <p class="believe" data-de="Ein funktionsfähiges MVP kann von einem Einsteiger-Entwickler in 12 Wochen gebaut werden.">A functional MVP can be built by one beginner developer within 12 weeks.</p>
+      <div class="tc"><div data-de="&lt;span&gt;Test&lt;/span&gt;2-wöchiger Technical Spike (React, TypeScript, Supabase) mit komplettem Quiz-Ablauf"><span>Test</span>2-week technical spike (React, TypeScript, Supabase) with a full quiz flow</div><div data-de="&lt;span&gt;Messen&lt;/span&gt;Erfüllte Akzeptanzkriterien, tatsächliche Stunden vs. Restaufwand"><span>Measure</span>Acceptance criteria met, actual hours vs. remaining effort</div><div data-de="&lt;span&gt;Wenn nicht&lt;/span&gt;Scope kürzen, Architektur vereinfachen, Hilfe holen"><span>If it fails</span>Cut scope, simplify architecture, get help</div></div>
+      <div class="foot"><span class="chip assume dot" data-de="Annahme · noch nicht getestet">Assumption · not tested yet</span></div>
     </div>
     <div class="card bc main pop">
-      <div class="bc-top"><span class="bc-id D">D1</span><div><b>Demand</b><small>Desirability · main focus</small></div><span class="chip test">Test next</span></div>
-      <div class="hpbar">RISK 25<span><b style="width:100%"></b></span></div>
-      <p class="believe">We believe that quiz enthusiasts are interested in a dedicated, interactive geography quiz platform.</p>
-      <p class="why">💥 Why most critical: if nobody wants it, nothing else matters.</p>
-      <div class="tc"><div><span>Test</span>Landing page presenting the concept; invite ≥ 200 visitors from quiz communities &amp; social media to sign up for early access</div><div><span>Measure</span>Sign-up conversion = registrations ÷ unique eligible visitors</div><div><span>Success</span><b>≥ 10 % (≥ 20 of 200) register</b></div><div><span>If not</span>Talk to visitors: wrong segment, wrong message, or no real need?</div></div>
-      <div class="foot"><span class="chip assume dot">Assumption · not tested yet</span></div>
+      <div class="bc-top"><span class="bc-id D">D1</span><div data-de="&lt;b&gt;Nachfrage&lt;/b&gt;&lt;small&gt;Desirability · Hauptfokus&lt;/small&gt;"><b>Demand</b><small>Desirability · main focus</small></div><span class="chip test" data-de="Als Nächstes testen">Test next</span></div>
+      <div class="hpbar" data-de="RISIKO 25&lt;span&gt;&lt;b style=&quot;width:100%&quot;&gt;&lt;/b&gt;&lt;/span&gt;">RISK 25<span><b style="width:100%"></b></span></div>
+      <p class="believe" data-de="Wir glauben, dass Quiz-Fans Interesse an einer eigenen, interaktiven Geografie-Quiz-Plattform haben.">We believe that quiz enthusiasts are interested in a dedicated, interactive geography quiz platform.</p>
+      <p class="why" data-de="💥 Warum am kritischsten: Wenn es niemand will, ist alles andere egal.">💥 Why most critical: if nobody wants it, nothing else matters.</p>
+      <div class="tc"><div data-de="&lt;span&gt;Test&lt;/span&gt;Landingpage mit dem Konzept; ≥ 200 Besucher aus Quiz-Communities &amp;amp; Social Media zum Early-Access-Sign-up einladen"><span>Test</span>Landing page presenting the concept; invite ≥ 200 visitors from quiz communities &amp; social media to sign up for early access</div><div data-de="&lt;span&gt;Messen&lt;/span&gt;Sign-up-Conversion = Registrierungen ÷ eindeutige Besucher"><span>Measure</span>Sign-up conversion = registrations ÷ unique eligible visitors</div><div data-de="&lt;span&gt;Erfolg&lt;/span&gt;&lt;b&gt;≥ 10 % (≥ 20 von 200) registrieren sich&lt;/b&gt;"><span>Success</span><b>≥ 10 % (≥ 20 of 200) register</b></div><div data-de="&lt;span&gt;Wenn nicht&lt;/span&gt;Mit Besuchern sprechen: falsches Segment, falsche Botschaft oder kein echter Bedarf?"><span>If not</span>Talk to visitors: wrong segment, wrong message, or no real need?</div></div>
+      <div class="foot"><span class="chip assume dot" data-de="Annahme · noch nicht getestet">Assumption · not tested yet</span></div>
     </div>
     <div class="card bc pop">
-      <div class="bc-top"><span class="bc-id D">D3</span><div><b>Return</b><small>Desirability</small></div></div>
-      <div class="hpbar">RISK 25<span><b style="width:100%"></b></span></div>
-      <p class="believe">Users come back regularly to improve their score.</p>
-      <div class="tc"><div><span>Test</span>Working MVP with ≥ 30 quiz fans, observe 7 days, no reminders</div><div><span>Success</span>≥ 30 % play another round within 7 days</div></div>
-      <div class="foot"><span class="chip assume dot">Assumption · not tested yet</span></div>
+      <div class="bc-top"><span class="bc-id D">D3</span><div data-de="&lt;b&gt;Wiederkehr&lt;/b&gt;&lt;small&gt;Desirability&lt;/small&gt;"><b>Return</b><small>Desirability</small></div></div>
+      <div class="hpbar" data-de="RISIKO 25&lt;span&gt;&lt;b style=&quot;width:100%&quot;&gt;&lt;/b&gt;&lt;/span&gt;">RISK 25<span><b style="width:100%"></b></span></div>
+      <p class="believe" data-de="Nutzer kommen regelmäßig zurück, um ihr Ergebnis zu verbessern.">Users come back regularly to improve their score.</p>
+      <div class="tc"><div data-de="&lt;span&gt;Test&lt;/span&gt;Funktionierendes MVP mit ≥ 30 Quiz-Fans, 7 Tage beobachten, ohne Erinnerungen"><span>Test</span>Working MVP with ≥ 30 quiz fans, observe 7 days, no reminders</div><div data-de="&lt;span&gt;Erfolg&lt;/span&gt;≥ 30 % spielen innerhalb von 7 Tagen erneut"><span>Success</span>≥ 30 % play another round within 7 days</div></div>
+      <div class="foot"><span class="chip assume dot" data-de="Annahme · noch nicht getestet">Assumption · not tested yet</span></div>
     </div>
   </div>
 </section>
 
 <!-- 5 · LEVEL 3 ROADMAP -->
 <section class="slide" data-level="3" data-label="Current state">
-  <div class="kicker pop">Level 3 · Current state <span class="t">≈ 1 min</span></div>
-  <h2 class="pop" style="font-size:40px">Roadmap: <em>the route ahead</em></h2>
+  <div class="kicker pop" data-de="Level 3 · Aktueller Stand &lt;span class=&quot;t&quot;&gt;≈ 1 Min&lt;/span&gt;">Level 3 · Current state <span class="t">≈ 1 min</span></div>
+  <h2 class="pop" style="font-size:40px" data-de="Roadmap: &lt;em&gt;die Route vor uns&lt;/em&gt;">Roadmap: <em>the route ahead</em></h2>
   <div class="rm">
     <div class="rm-head pop"><div></div>
-      <div class="st now"><i>🛫</i><div><b>NOW</b><small>Dec–Jan · MVP &amp; validation</small></div></div>
-      <div class="st"><i>🧭</i><div><b>NEXT</b><small>Feb–Mar · Expansion</small></div></div>
-      <div class="st"><i>🚀</i><div><b>LATER</b><small>Apr+ · Intelligence &amp; growth</small></div></div></div>
-    <div class="rm-row pop" style="--c:var(--teal)"><div class="epic"><i>🎯</i><div><b>Core quiz</b><small>Quick, reliable capital quizzes</small></div></div><div class="cell now">Reviewed questions, guest quiz, instant feedback</div><div class="cell">Fix usability from pilot</div><div class="cell">Performance, timed &amp; mixed modes</div></div>
-    <div class="rm-row pop" style="--c:var(--blue)"><div class="epic"><i>📈</i><div><b>Progress</b><small>Results, mistakes, replay, revision</small></div></div><div class="cell now">Results &amp; replay</div><div class="cell">Targeted mistake revision</div><div class="cell">Personal learning insights, spaced repetition</div></div>
-    <div class="rm-row pop" style="--c:var(--gold)"><div class="epic"><i>🗺️</i><div><b>Content</b><small>Flags, continents, difficulty, map</small></div></div><div class="cell now">Capitals only</div><div class="cell">Flags, continent filters, difficulty (if validated)</div><div class="cell">Interactive world map, AI explanations (verified)</div></div>
-    <div class="rm-row pop" style="--c:var(--coral)"><div class="epic"><i>🔥</i><div><b>Retention</b><small>Daily challenge, streaks, account</small></div></div><div class="cell now">Observe the pilot</div><div class="cell">Daily challenge experiment</div><div class="cell">Streaks, optional account, recommendations</div></div>
-    <div class="mvp pop"><div class="lab">MVP<b>5 quests</b></div>
-      <div class="qs"><i>1</i>Guest start (no sign-up)</div><span class="arr">→</span>
-      <div class="qs"><i>2</i>10 questions × 4 options</div><span class="arr">→</span>
-      <div class="qs"><i>3</i>Instant feedback + right answer</div><span class="arr">→</span>
-      <div class="qs"><i>4</i>Results: score, %, mistakes</div><span class="arr">→</span>
-      <div class="qs"><i>5</i>Replay, random order</div></div>
-    <div class="metrics pop"><span class="metric"><b>NOW</b>≥ 70 % finish a round (20 testers)</span><span class="metric"><b>NEXT</b>≥ 30 % return within 7 days</span><span class="metric"><b>LATER</b>Only if the data supports it</span></div>
+      <div class="st now"><i>🛫</i><div data-de="&lt;b&gt;NOW&lt;/b&gt;&lt;small&gt;Dez–Jan · MVP &amp;amp; Validierung&lt;/small&gt;"><b>NOW</b><small>Dec–Jan · MVP &amp; validation</small></div></div>
+      <div class="st"><i>🧭</i><div data-de="&lt;b&gt;NEXT&lt;/b&gt;&lt;small&gt;Feb–Mär · Ausbau&lt;/small&gt;"><b>NEXT</b><small>Feb–Mar · Expansion</small></div></div>
+      <div class="st"><i>🚀</i><div data-de="&lt;b&gt;LATER&lt;/b&gt;&lt;small&gt;Ab Apr · Intelligenz &amp;amp; Wachstum&lt;/small&gt;"><b>LATER</b><small>Apr+ · Intelligence &amp; growth</small></div></div></div>
+    <div class="rm-row pop" style="--c:var(--teal)"><div class="epic"><i>🎯</i><div data-de="&lt;b&gt;Kern-Quiz&lt;/b&gt;&lt;small&gt;Schnelle, zuverlässige Hauptstadt-Quizze&lt;/small&gt;"><b>Core quiz</b><small>Quick, reliable capital quizzes</small></div></div><div class="cell now" data-de="Geprüfte Fragen, Gast-Quiz, Sofort-Feedback">Reviewed questions, guest quiz, instant feedback</div><div class="cell" data-de="Bedienbarkeit aus dem Pilot verbessern">Fix usability from pilot</div><div class="cell" data-de="Performance, Zeit- &amp;amp; Mix-Modi">Performance, timed &amp; mixed modes</div></div>
+    <div class="rm-row pop" style="--c:var(--blue)"><div class="epic"><i>📈</i><div data-de="&lt;b&gt;Fortschritt&lt;/b&gt;&lt;small&gt;Ergebnisse, Fehler, Replay, Wiederholung&lt;/small&gt;"><b>Progress</b><small>Results, mistakes, replay, revision</small></div></div><div class="cell now" data-de="Ergebnisse &amp;amp; Replay">Results &amp; replay</div><div class="cell" data-de="Gezielte Fehlerwiederholung">Targeted mistake revision</div><div class="cell" data-de="Persönliche Lern-Insights, Spaced Repetition">Personal learning insights, spaced repetition</div></div>
+    <div class="rm-row pop" style="--c:var(--gold)"><div class="epic"><i>🗺️</i><div data-de="&lt;b&gt;Inhalte&lt;/b&gt;&lt;small&gt;Flaggen, Kontinente, Level, Karte&lt;/small&gt;"><b>Content</b><small>Flags, continents, difficulty, map</small></div></div><div class="cell now" data-de="Nur Hauptstädte">Capitals only</div><div class="cell" data-de="Flaggen, Kontinent-Filter, Level (wenn validiert)">Flags, continent filters, difficulty (if validated)</div><div class="cell" data-de="Interaktive Weltkarte, KI-Erklärungen (geprüft)">Interactive world map, AI explanations (verified)</div></div>
+    <div class="rm-row pop" style="--c:var(--coral)"><div class="epic"><i>🔥</i><div data-de="&lt;b&gt;Bindung&lt;/b&gt;&lt;small&gt;Daily Challenge, Streaks, Account&lt;/small&gt;"><b>Retention</b><small>Daily challenge, streaks, account</small></div></div><div class="cell now" data-de="Pilot beobachten">Observe the pilot</div><div class="cell" data-de="Daily-Challenge-Experiment">Daily challenge experiment</div><div class="cell" data-de="Streaks, optionaler Account, Empfehlungen">Streaks, optional account, recommendations</div></div>
+    <div class="mvp pop"><div class="lab" data-de="MVP&lt;b&gt;5 Quests&lt;/b&gt;">MVP<b>5 quests</b></div>
+      <div class="qs" data-de="&lt;i&gt;1&lt;/i&gt;Gast-Start (ohne Anmeldung)"><i>1</i>Guest start (no sign-up)</div><span class="arr">→</span>
+      <div class="qs" data-de="&lt;i&gt;2&lt;/i&gt;10 Fragen × 4 Antworten"><i>2</i>10 questions × 4 options</div><span class="arr">→</span>
+      <div class="qs" data-de="&lt;i&gt;3&lt;/i&gt;Sofort-Feedback + richtige Antwort"><i>3</i>Instant feedback + right answer</div><span class="arr">→</span>
+      <div class="qs" data-de="&lt;i&gt;4&lt;/i&gt;Ergebnis: Punkte, %, Fehler"><i>4</i>Results: score, %, mistakes</div><span class="arr">→</span>
+      <div class="qs" data-de="&lt;i&gt;5&lt;/i&gt;Replay, zufällige Reihenfolge"><i>5</i>Replay, random order</div></div>
+    <div class="metrics pop"><span class="metric" data-de="&lt;b&gt;NOW&lt;/b&gt;≥ 70 % beenden eine Runde (20 Tester)"><b>NOW</b>≥ 70 % finish a round (20 testers)</span><span class="metric" data-de="&lt;b&gt;NEXT&lt;/b&gt;≥ 30 % kommen in 7 Tagen wieder"><b>NEXT</b>≥ 30 % return within 7 days</span><span class="metric" data-de="&lt;b&gt;LATER&lt;/b&gt;Nur wenn die Daten es stützen"><b>LATER</b>Only if the data supports it</span></div>
   </div>
 </section>
 
 <!-- 6 · LEVEL 3 DECISIONS -->
 <section class="slide" data-level="3" data-label="Current state">
-  <div class="kicker pop">Level 3 · Current state <span class="t">≈ 1 min</span></div>
-  <h2 class="pop">Decisions <em>along the way</em></h2>
+  <div class="kicker pop" data-de="Level 3 · Aktueller Stand &lt;span class=&quot;t&quot;&gt;≈ 1 Min&lt;/span&gt;">Level 3 · Current state <span class="t">≈ 1 min</span></div>
+  <h2 class="pop" data-de="Entscheidungen &lt;em&gt;unterwegs&lt;/em&gt;">Decisions <em>along the way</em></h2>
   <div class="signs">
-    <div class="card sign pop"><div class="em" style="background:var(--teal-l)">🧭</div><h3>Why this direction?</h3>
-      <ul class="clean"><li>Quiz enthusiasts already play: easiest segment to validate</li><li>Capitals quiz = smallest end-to-end flow with real value</li><li>Guest mode tests the value faster than any login</li></ul></div>
-    <div class="card sign pop"><div class="em" style="background:var(--coral-l)">✂️</div><h3>Left out, and why</h3>
-      <ul class="clean"><li><span><b>Login &amp; accounts:</b> a barrier and weeks of work</span></li><li><span><b>Multiplayer:</b> blows up the build, doesn’t test D1/D3 better</span></li><li><span><b>AI explanations:</b> wrong facts + costs → verified content first</span></li><li><span><b>Flags, maps, payments:</b> once the core works</span></li></ul></div>
-    <div class="card sign pop"><div class="em" style="background:var(--gold-l)">🔄</div><h3>What changed my mind</h3>
-      <div class="ft"><s>5 segments</s><span>→</span><b>1: quiz fans</b></div>
-      <div class="ft"><s>Supabase accounts</s><span>→</span><b>Guest mode</b></div>
-      <div class="ft"><s>Saved local progress</s><span>→</span><b>Session-only</b></div>
-      <div class="lesson">Building smaller = <b>learning faster</b></div></div>
+    <div class="card sign pop"><div class="em" style="background:var(--teal-l)">🧭</div><h3 data-de="Warum diese Richtung?">Why this direction?</h3>
+      <ul class="clean"><li data-de="Quiz-Fans spielen schon: am leichtesten zu validieren">Quiz enthusiasts already play: easiest segment to validate</li><li data-de="Hauptstadt-Quiz = kleinster End-to-End-Ablauf mit echtem Nutzen">Capitals quiz = smallest end-to-end flow with real value</li><li data-de="Gast-Modus testet den Nutzen schneller als jeder Login">Guest mode tests the value faster than any login</li></ul></div>
+    <div class="card sign pop"><div class="em" style="background:var(--coral-l)">✂️</div><h3 data-de="Weggelassen, und warum">Left out, and why</h3>
+      <ul class="clean"><li data-de="&lt;span&gt;&lt;b&gt;Login &amp;amp; Accounts:&lt;/b&gt; eine Hürde und wochenlange Arbeit&lt;/span&gt;"><span><b>Login &amp; accounts:</b> a barrier and weeks of work</span></li><li data-de="&lt;span&gt;&lt;b&gt;Multiplayer:&lt;/b&gt; bläht den Bau auf, testet D1/D3 nicht besser&lt;/span&gt;"><span><b>Multiplayer:</b> blows up the build, doesn’t test D1/D3 better</span></li><li data-de="&lt;span&gt;&lt;b&gt;KI-Erklärungen:&lt;/b&gt; falsche Fakten + Kosten → erst geprüfte Inhalte&lt;/span&gt;"><span><b>AI explanations:</b> wrong facts + costs → verified content first</span></li><li data-de="&lt;span&gt;&lt;b&gt;Flaggen, Karten, Bezahlung:&lt;/b&gt; erst wenn der Kern läuft&lt;/span&gt;"><span><b>Flags, maps, payments:</b> once the core works</span></li></ul></div>
+    <div class="card sign pop"><div class="em" style="background:var(--gold-l)">🔄</div><h3 data-de="Was meine Meinung geändert hat">What changed my mind</h3>
+      <div class="ft" data-de="&lt;s&gt;5 Segmente&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;1: Quiz-Fans&lt;/b&gt;"><s>5 segments</s><span>→</span><b>1: quiz fans</b></div>
+      <div class="ft" data-de="&lt;s&gt;Supabase-Accounts&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;Gast-Modus&lt;/b&gt;"><s>Supabase accounts</s><span>→</span><b>Guest mode</b></div>
+      <div class="ft" data-de="&lt;s&gt;Gespeicherter Fortschritt&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;Nur Session&lt;/b&gt;"><s>Saved local progress</s><span>→</span><b>Session-only</b></div>
+      <div class="lesson" data-de="Kleiner bauen = &lt;b&gt;schneller lernen&lt;/b&gt;">Building smaller = <b>learning faster</b></div></div>
   </div>
 </section>
 
 <!-- 7 · LEVEL 4 NEXT STEPS -->
 <section class="slide" data-level="4" data-label="Next steps">
-  <div class="kicker pop">Level 4 · Next steps <span class="t">≈ 1 min</span></div>
-  <h2 class="pop">Where I go <em>from here</em></h2>
+  <div class="kicker pop" data-de="Level 4 · Nächste Schritte &lt;span class=&quot;t&quot;&gt;≈ 1 Min&lt;/span&gt;">Level 4 · Next steps <span class="t">≈ 1 min</span></div>
+  <h2 class="pop" data-de="Wie es &lt;em&gt;weitergeht&lt;/em&gt;">Where I go <em>from here</em></h2>
   <div class="three">
-    <div class="card big ask pop"><div class="em">💬</div><h3>Feedback that helps me most</h3>
-      <ul class="clean"><li><i>1</i><span><b>App structure:</b> how should I structure the web app to lock in the feature basics early?</span></li><li><i>2</i><span><b>MVP:</b> help me sharpen what is really “must-have”</span></li></ul></div>
-    <div class="card big pop"><div class="em">🤔</div><h3>Where I’m uncertain</h3>
-      <ul class="clean"><li><i>⏳</i><span><b>Timeline:</b> is an MVP by end of January realistic?</span></li><li><i>🗂️</i><span><b>Planning:</b> the right next steps, in which order?</span></li><li><i>🌐</i><span><b>Data:</b> reliable geography sources/APIs (licence, disputed capitals)?</span></li></ul></div>
-    <div class="card big pop"><div class="em">🚀</div><h3>My next concrete steps</h3>
-      <ul class="clean"><li><i>1</i><span><b>Competitor analysis:</b> Seterra, GeoGuessr, Sporcle, Duolingo-style apps</span></li><li><i>2</i><span><b>3 interviews</b> with quiz enthusiasts (validate D1)</span></li><li><i>3</i><span><b>AI idea for the MVP:</b> value without wrong facts</span></li></ul></div>
+    <div class="card big ask pop"><div class="em">💬</div><h3 data-de="Feedback, das mir am meisten hilft">Feedback that helps me most</h3>
+      <ul class="clean"><li data-de="&lt;i&gt;1&lt;/i&gt;&lt;span&gt;&lt;b&gt;App-Struktur:&lt;/b&gt; Wie strukturiere ich die Web-App, um die Feature-Basis früh festzulegen?&lt;/span&gt;"><i>1</i><span><b>App structure:</b> how should I structure the web app to lock in the feature basics early?</span></li><li data-de="&lt;i&gt;2&lt;/i&gt;&lt;span&gt;&lt;b&gt;MVP:&lt;/b&gt; Helft mir zu schärfen, was wirklich „Must-have“ ist&lt;/span&gt;"><i>2</i><span><b>MVP:</b> help me sharpen what is really “must-have”</span></li></ul></div>
+    <div class="card big pop"><div class="em">🤔</div><h3 data-de="Wo ich unsicher bin">Where I’m uncertain</h3>
+      <ul class="clean"><li data-de="&lt;i&gt;⏳&lt;/i&gt;&lt;span&gt;&lt;b&gt;Zeitplan:&lt;/b&gt; Ist ein MVP bis Ende Januar realistisch?&lt;/span&gt;"><i>⏳</i><span><b>Timeline:</b> is an MVP by end of January realistic?</span></li><li data-de="&lt;i&gt;🗂️&lt;/i&gt;&lt;span&gt;&lt;b&gt;Planung:&lt;/b&gt; Die richtigen nächsten Schritte, in welcher Reihenfolge?&lt;/span&gt;"><i>🗂️</i><span><b>Planning:</b> the right next steps, in which order?</span></li><li data-de="&lt;i&gt;🌐&lt;/i&gt;&lt;span&gt;&lt;b&gt;Daten:&lt;/b&gt; Verlässliche Geografie-Quellen/APIs (Lizenz, umstrittene Hauptstädte)?&lt;/span&gt;"><i>🌐</i><span><b>Data:</b> reliable geography sources/APIs (licence, disputed capitals)?</span></li></ul></div>
+    <div class="card big pop"><div class="em">🚀</div><h3 data-de="Meine nächsten konkreten Schritte">My next concrete steps</h3>
+      <ul class="clean"><li data-de="&lt;i&gt;1&lt;/i&gt;&lt;span&gt;&lt;b&gt;Wettbewerbsanalyse:&lt;/b&gt; Seterra, GeoGuessr, Sporcle, Duolingo-artige Apps&lt;/span&gt;"><i>1</i><span><b>Competitor analysis:</b> Seterra, GeoGuessr, Sporcle, Duolingo-style apps</span></li><li data-de="&lt;i&gt;2&lt;/i&gt;&lt;span&gt;&lt;b&gt;3 Interviews&lt;/b&gt; mit Quiz-Fans (D1 validieren)&lt;/span&gt;"><i>2</i><span><b>3 interviews</b> with quiz enthusiasts (validate D1)</span></li><li data-de="&lt;i&gt;3&lt;/i&gt;&lt;span&gt;&lt;b&gt;KI-Idee fürs MVP:&lt;/b&gt; Nutzen ohne falsche Fakten&lt;/span&gt;"><i>3</i><span><b>AI idea for the MVP:</b> value without wrong facts</span></li></ul></div>
   </div>
   <div class="trip pop">
-    <div class="tp"><i>📍</i><b>Dec</b><span>Competitor analysis + interviews + D1 landing page</span></div>
-    <div class="tp"><i>🛠️</i><b>Jan</b><span>Build MVP flow (features 1–5)</span></div>
-    <div class="tp goal"><i>🏁</i><b>End of Jan</b><span>MVP pilot with 20 testers</span></div>
+    <div class="tp" data-de="&lt;i&gt;📍&lt;/i&gt;&lt;b&gt;Dez&lt;/b&gt;&lt;span&gt;Wettbewerbsanalyse + Interviews + D1-Landingpage&lt;/span&gt;"><i>📍</i><b>Dec</b><span>Competitor analysis + interviews + D1 landing page</span></div>
+    <div class="tp" data-de="&lt;i&gt;🛠️&lt;/i&gt;&lt;b&gt;Jan&lt;/b&gt;&lt;span&gt;MVP-Ablauf bauen (Features 1–5)&lt;/span&gt;"><i>🛠️</i><b>Jan</b><span>Build MVP flow (features 1–5)</span></div>
+    <div class="tp goal" data-de="&lt;i&gt;🏁&lt;/i&gt;&lt;b&gt;Ende Jan&lt;/b&gt;&lt;span&gt;MVP-Pilot mit 20 Testern&lt;/span&gt;"><i>🏁</i><b>End of Jan</b><span>MVP pilot with 20 testers</span></div>
   </div>
 </section>
 
 <!-- 8 · MAIN QUESTION -->
 <section class="slide s8" data-level="4" data-label="Next steps">
-  <div class="card bigq pop"><span class="chip">❓ Question for you</span>
-    <h2>How would you structure the web app so that I can fix the basic architecture of the features early and keep my MVP <em>really small?</em></h2>
+  <div class="card bigq pop"><span class="chip" data-de="❓ Frage an euch">❓ Question for you</span>
+    <h2 data-de="Wie würdet ihr die Web-App strukturieren, damit ich die Grundarchitektur der Features früh festlegen und mein MVP &lt;em&gt;wirklich klein halten kann?&lt;/em&gt;">How would you structure the web app so that I can fix the basic architecture of the features early and keep my MVP <em>really small?</em></h2>
     <div class="prog"><b></b></div></div>
   <div class="tiles">
-    <div class="tile pop"><em>A</em>Feature-based folders (quiz / results / progress)</div>
-    <div class="tile pop"><em>B</em>Start with one page + state machine for the quiz flow</div>
-    <div class="tile pop"><em>C</em>Data layer first (question pool + API), UI later</div>
-    <div class="tile other pop"><em>D</em>Something else? Tell me! 🙋</div>
+    <div class="tile pop" data-de="&lt;em&gt;A&lt;/em&gt;Ordner nach Features (Quiz / Ergebnisse / Fortschritt)"><em>A</em>Feature-based folders (quiz / results / progress)</div>
+    <div class="tile pop" data-de="&lt;em&gt;B&lt;/em&gt;Mit einer Seite + State Machine für den Quiz-Ablauf starten"><em>B</em>Start with one page + state machine for the quiz flow</div>
+    <div class="tile pop" data-de="&lt;em&gt;C&lt;/em&gt;Erst die Datenschicht (Fragen-Pool + API), UI später"><em>C</em>Data layer first (question pool + API), UI later</div>
+    <div class="tile other pop" data-de="&lt;em&gt;D&lt;/em&gt;Etwas anderes? Sagt es mir! 🙋"><em>D</em>Something else? Tell me! 🙋</div>
   </div>
-  <div class="hint pop">No right answer: these are conversation starters. Click to pick one.</div>
+  <div class="hint pop" data-de="Keine richtige Antwort: das sind Gesprächsanstöße. Klickt, um eine zu wählen.">No right answer: these are conversation starters. Click to pick one.</div>
 </section>
 
 <!-- 9 · BONUS ROUND -->
 <section class="slide" data-level="4" data-label="Next steps">
-  <div class="kicker pop">Bonus round 🎯 <span class="t">if time allows</span></div>
-  <h2 class="pop">More questions <em>for you</em></h2>
+  <div class="kicker pop" data-de="Bonusrunde 🎯 &lt;span class=&quot;t&quot;&gt;wenn Zeit bleibt&lt;/span&gt;">Bonus round 🎯 <span class="t">if time allows</span></div>
+  <h2 class="pop" data-de="Weitere Fragen &lt;em&gt;an euch&lt;/em&gt;">More questions <em>for you</em></h2>
   <div class="qgrid">
-    <div class="card qc pop"><div class="em" style="background:var(--teal-l)">📊</div><div><h3>Measuring D1 &amp; D3 <span class="chip open">Open</span></h3><p>How can I measure return visits without login and without personal data (anonymous ID, privacy-friendly analytics)?</p></div></div>
-    <div class="card qc pop"><div class="em" style="background:var(--blue-l)">🗺️</div><div><h3>Question pool <span class="chip open">Open</span></h3><p>Which geography data sources or APIs would you trust (licence, accuracy, disputed capitals)?</p></div></div>
-    <div class="card qc pop"><div class="em" style="background:var(--gold-l)">🤖</div><div><h3>AI in the MVP <span class="chip open">Open</span></h3><p>Where could AI add value without risking wrong facts (hints, fun facts from verified data, personalised practice)?</p></div></div>
-    <div class="card qc pop"><div class="em" style="background:var(--coral-l)">⏱️</div><div><h3>Scope vs. time <span class="chip open">Open</span></h3><p>What would you cut first to hit end of January?</p></div></div>
+    <div class="card qc pop"><div class="em" style="background:var(--teal-l)">📊</div><div><h3 data-de="D1 &amp;amp; D3 messen &lt;span class=&quot;chip open&quot;&gt;Offen&lt;/span&gt;">Measuring D1 &amp; D3 <span class="chip open">Open</span></h3><p data-de="Wie messe ich Wiederkehr ohne Login und ohne persönliche Daten (anonyme ID, datenschutzfreundliche Analytics)?">How can I measure return visits without login and without personal data (anonymous ID, privacy-friendly analytics)?</p></div></div>
+    <div class="card qc pop"><div class="em" style="background:var(--blue-l)">🗺️</div><div><h3 data-de="Fragen-Pool &lt;span class=&quot;chip open&quot;&gt;Offen&lt;/span&gt;">Question pool <span class="chip open">Open</span></h3><p data-de="Welchen Geografie-Datenquellen oder APIs würdet ihr vertrauen (Lizenz, Genauigkeit, umstrittene Hauptstädte)?">Which geography data sources or APIs would you trust (licence, accuracy, disputed capitals)?</p></div></div>
+    <div class="card qc pop"><div class="em" style="background:var(--gold-l)">🤖</div><div><h3 data-de="KI im MVP &lt;span class=&quot;chip open&quot;&gt;Offen&lt;/span&gt;">AI in the MVP <span class="chip open">Open</span></h3><p data-de="Wo könnte KI Mehrwert bringen, ohne falsche Fakten zu riskieren (Tipps, Fun Facts aus geprüften Daten, personalisiertes Üben)?">Where could AI add value without risking wrong facts (hints, fun facts from verified data, personalised practice)?</p></div></div>
+    <div class="card qc pop"><div class="em" style="background:var(--coral-l)">⏱️</div><div><h3 data-de="Scope vs. Zeit &lt;span class=&quot;chip open&quot;&gt;Offen&lt;/span&gt;">Scope vs. time <span class="chip open">Open</span></h3><p data-de="Was würdet ihr zuerst streichen, um Ende Januar zu schaffen?">What would you cut first to hit end of January?</p></div></div>
   </div>
 </section>
 
@@ -511,10 +538,10 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 <section class="slide s10" data-level="5" data-label="Complete">
   <div class="confetti" id="confetti"></div>
   <div>
-    <span class="done-badge pop">🏆 Check-in complete · <b>+500 XP</b></span>
-    <div class="thanks pop">Thank you!<br><em>Questions?</em></div>
-    <p class="sub pop">All four levels done. Your feedback is the next quest.</p>
-    <div class="btns pop"><a class="btn fill" href="https://miro.com/app/board/uXjVEU-H9NM=/" target="_blank" rel="noopener">Open Miro board <span>↗</span></a><button class="btn outline" type="button" data-go="1">Play again ↺</button></div>
+    <span class="done-badge pop" data-de="🏆 Check-in geschafft · &lt;b&gt;+500 XP&lt;/b&gt;">🏆 Check-in complete · <b>+500 XP</b></span>
+    <div class="thanks pop" data-de="Danke!&lt;br&gt;&lt;em&gt;Fragen?&lt;/em&gt;">Thank you!<br><em>Questions?</em></div>
+    <p class="sub pop" data-de="Alle vier Level geschafft. Euer Feedback ist die nächste Quest.">All four levels done. Your feedback is the next quest.</p>
+    <div class="btns pop"><a class="btn fill" href="https://miro.com/app/board/uXjVEU-H9NM=/" target="_blank" rel="noopener" data-de="Miro-Board öffnen &lt;span&gt;↗&lt;/span&gt;">Open Miro board <span>↗</span></a><button class="btn outline" type="button" data-go="1" data-de="Nochmal spielen ↺">Play again ↺</button></div>
   </div>
   <div>
     <div class="trophy pop">🏆</div>
@@ -525,7 +552,7 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 <footer class="bottombar">
   <span>GeoQuest · Portfolio check-in · Nico Geister</span>
   <div class="nav"><button type="button" id="prev" aria-label="Previous slide">←</button><span class="count" id="count">01 <span>/ 10</span></span><button type="button" id="next" aria-label="Next slide">→</button></div>
-  <span class="keys"><kbd>←</kbd><kbd>→</kbd> or click</span>
+  <span class="keys" data-de="<kbd>←</kbd><kbd>→</kbd> oder Klick"><kbd>←</kbd><kbd>→</kbd> or click</span>
 </footer>
 
 </div></div>
@@ -535,7 +562,16 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
 (() => {
   const deck = document.getElementById('deck'), slides = [...document.querySelectorAll('.slide')], N = slides.length;
   const REC = { 1: 60, 2: 60, 3: 120, 4: 60 };
-  let cur = 0;
+  let cur = 0, unlocked = false;
+  const qs = new URLSearchParams(location.search);
+  let lang = ['en', 'de'].includes(qs.get('lang')) ? qs.get('lang') : (() => { try { return localStorage.getItem('gq-lang') || 'en'; } catch (e) { return 'en'; } })();
+  const TX = {
+    en: { lvl: l => `Level ${l} of 4`, done: 'All levels done 🎉', total: t => `Level ${l0()} · total ${t}`, box: 'timebox 1 / 1 / 2 / 1', tot: 'total time',
+      cols: [['Desirability', 'Need & user base'], ['Feasibility', 'Technical, legal, content'], ['Viability', 'Market & finances']], conts: ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania'] },
+    de: { lvl: l => `Level ${l} von 4`, done: 'Alle Level geschafft 🎉', total: t => `Level ${l0()} · gesamt ${t}`, box: 'Timebox 1 / 1 / 2 / 1', tot: 'Gesamtzeit',
+      cols: [['Desirability', 'Bedarf & Nutzerbasis'], ['Feasibility', 'Technik, Recht, Inhalte'], ['Viability', 'Markt & Finanzen']], conts: ['Europa', 'Amerika', 'Asien', 'Afrika', 'Ozeanien'] }
+  };
+  const T = () => TX[lang], l0 = () => +slides[cur].dataset.level;
 
   /* scale the 1600×900 canvas to the window */
   const fit = () => { const s = Math.min(innerWidth / 1600, innerHeight / 900); deck.style.transform = `scale(${s})`; };
@@ -570,18 +606,26 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
     ['V5', 4, 2, 'Variable costs < €0.10 per MAU (non-AI version)'], ['V6', 5, 1, 'Paying users stay long enough to recover acquisition costs'],
     ['V7', 1, 1, 'Sponsored quizzes can generate extra revenue'], ['V8', 2, 4, 'Payment providers support monthly + annual billing']
   ];
+  const HDE = { D1: 'Quiz-Fans interessieren sich für eine eigene Geografie-Quiz-Plattform', D2: 'Sie ziehen interaktive Quizze passivem Lernen vor', D3: 'Nutzer kommen regelmäßig zurück, um besser zu werden', D4: 'Kurze Sessions passen in ihren Alltag',
+    D5: 'Punkte & Erfolge steigern die Motivation', D6: 'Schwierigkeitsstufen machen Quizze attraktiver', D7: 'Nutzer wollen sich mit Freunden/anderen messen', D8: 'Erklärungen zu falschen Antworten steigern den Wert',
+    F1: 'Ein Einsteiger baut ein funktionsfähiges MVP in 12 Wochen', F2: 'React + TypeScript decken das Frontend ab', F3: 'Supabase deckt Datenbank & Nutzerverwaltung ab', F4: 'Genug korrekte Quizinhalte lassen sich erstellen & pflegen',
+    F5: 'Die App lässt sich DSGVO-konform betreiben', F6: 'Externe KI-APIs liefern verlässliche Geografie-Erklärungen', F7: 'Die App skaliert ohne große Architekturänderungen', F8: 'Dark Mode ohne nennenswerten Mehraufwand',
+    V1: 'Quiz-Fans zahlen für Premium-Features', V2: '4,99 €/Monat ist akzeptabel', V3: '≥ 5 % der aktiven Nutzer werden zahlend', V4: 'Nutzer lassen sich über günstige digitale Kanäle gewinnen',
+    V5: 'Variable Kosten < 0,10 € pro MAU (ohne KI)', V6: 'Zahlende bleiben lange genug, um die Akquisekosten einzuspielen', V7: 'Gesponserte Quizze bringen zusätzlichen Umsatz', V8: 'Zahlungsanbieter unterstützen Monats- + Jahresabos' };
   const HOT = ['D1', 'D3', 'F1', 'V1'];
   const POS = { F2: [15, 17], F3: [27, 17], F1: [50, 15], F5: [60, 15], D1: [71, 15], D3: [81, 15], V1: [91, 15], V3: [71, 26], V6: [81, 26], V2: [91, 26],
     D2: [50, 34], F4: [60, 34], V4: [70, 34], V5: [80, 34], D4: [50, 54], D5: [60, 54], D6: [70, 54], D8: [80, 54], F7: [50, 66], F6: [62, 74], D7: [88, 68], V7: [88, 84], V8: [18, 64], F8: [30, 80] };
   document.getElementById('amap').insertAdjacentHTML('beforeend', H.map(h => `<span class="hp ${h[0][0]}${HOT.includes(h[0]) ? ' hot' : ''}" style="left:${POS[h[0]][0]}%;top:${POS[h[0]][1]}%" title="${h[3]}">${h[0]}</span>`).join(''));
-  const COL = [['D', 'Desirability', 'Need & user base', 'var(--teal)'], ['F', 'Feasibility', 'Technical, legal, content', 'var(--blue)'], ['V', 'Viability', 'Market & finances', 'var(--gold)']];
-  document.getElementById('log').innerHTML = COL.map(([k, t, s, c]) => `<div class="card col pop"><h4><i style="background:${c}"></i><div>${t}<small>${s}</small></div></h4><ul class="clean">${H.filter(h => h[0][0] === k).map(h => `<li class="${HOT.includes(h[0]) ? 'hot' : ''}"><b>${h[0]}</b>${h[3]}</li>`).join('')}</ul></div>`).join('');
-  document.querySelectorAll('#log .pop').forEach((el, i) => el.style.setProperty('--d', 4 + i));
+  const COLC = ['var(--teal)', 'var(--blue)', 'var(--gold)'];
+  const renderLog = () => {
+    document.getElementById('log').innerHTML = ['D', 'F', 'V'].map((k, i) => `<div class="card col pop" style="--d:${4 + i}"><h4><i style="background:${COLC[i]}"></i><div>${T().cols[i][0]}<small>${T().cols[i][1]}</small></div></h4><ul class="clean">${H.filter(h => h[0][0] === k).map(h => `<li class="${HOT.includes(h[0]) ? 'hot' : ''}"><b>${h[0]}</b>${lang === 'de' ? HDE[h[0]] : h[3]}</li>`).join('')}</ul></div>`).join('');
+    document.querySelectorAll('#amap .hp').forEach(el => { const id = el.textContent; el.title = lang === 'de' ? HDE[id] : H.find(h => h[0] === id)[3]; });
+  };
 
   /* continent rings */
   const R = 38, L = 2 * Math.PI * R;
   document.getElementById('rings').innerHTML = [['🏰', 'Europe', 82, '#00C9A7'], ['🗽', 'Americas', 68, '#4A8FE7'], ['🏯', 'Asia', 57, '#7B61FF'], ['🦁', 'Africa', 44, '#F5B83D'], ['🦘', 'Oceania', 31, '#FF6B5B']]
-    .map(([e, n, p, c]) => `<div class="ring"><svg viewBox="0 0 96 96"><circle class="bg" cx="48" cy="48" r="${R}"/><circle class="fg" cx="48" cy="48" r="${R}" stroke="${c}" data-p="${p}" style="stroke-dasharray:0 ${L}"/><text x="48" y="55" text-anchor="middle">${p}%</text></svg><span>${e} ${n}</span></div>`).join('');
+    .map(([e, n, p, c], i) => `<div class="ring"><svg viewBox="0 0 96 96"><circle class="bg" cx="48" cy="48" r="${R}"/><circle class="fg" cx="48" cy="48" r="${R}" stroke="${c}" data-p="${p}" style="stroke-dasharray:0 ${L}"/><text x="48" y="55" text-anchor="middle">${p}%</text></svg><span>${e} <em class="cn" data-i="${i}" style="font-style:normal">${n}</em></span></div>`).join('');
   const rings = on => document.querySelectorAll('.ring .fg').forEach(c => (c.style.strokeDasharray = `${on ? (L * c.dataset.p / 100).toFixed(1) : 0} ${L}`));
 
   /* confetti */
@@ -601,11 +645,11 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
       if (lv0 !== lvl) { lv0 = lvl; lvAt = now; }
       const ls = (now - lvAt) / 1000;
       document.getElementById('tClock').textContent = `${fmt(ls)} / ${fmt(REC[lvl])}`;
-      document.getElementById('tRec').textContent = `Level ${lvl} · total ${fmt((now - t0) / 1000)}`;
+      document.getElementById('tRec').textContent = T().total(fmt((now - t0) / 1000));
       tm.classList.toggle('over', ls > REC[lvl]);
     } else {
       document.getElementById('tClock').textContent = t0 === null ? '5:00' : fmt((now - t0) / 1000);
-      document.getElementById('tRec').textContent = t0 === null ? 'timebox 1 / 1 / 2 / 1' : 'total time';
+      document.getElementById('tRec').textContent = t0 === null ? T().box : T().tot;
       tm.classList.remove('over');
     }
   };
@@ -614,6 +658,7 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
   /* navigation */
   function go(i, push = true) {
     i = Math.max(0, Math.min(N - 1, i));
+    if (cur === 0 && i > 0 && !unlocked && slides[0].classList.contains('active')) { nudge(); return; }
     slides.forEach((s, k) => { s.classList.toggle('active', k === i); s.inert = k !== i; });
     cur = i;
     const lvl = +slides[i].dataset.level;
@@ -622,9 +667,9 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
     const xp = Math.round(i / (N - 1) * 500);
     document.getElementById('xpBar').style.width = (i / (N - 1) * 100) + '%';
     document.getElementById('xpVal').textContent = `${xp} / 500 XP`;
-    document.getElementById('xpLevel').textContent = lvl === 0 ? 'Level 1 of 4' : lvl === 5 ? 'All levels done 🎉' : `Level ${lvl} of 4`;
+    document.getElementById('xpLevel').textContent = lvl === 0 ? T().lvl(1) : lvl === 5 ? T().done : T().lvl(lvl);
     document.getElementById('count').innerHTML = `${String(i + 1).padStart(2, '0')} <span>/ ${String(N).padStart(2, '0')}</span>`;
-    document.getElementById('prev').disabled = i === 0; document.getElementById('next').disabled = i === N - 1;
+    document.getElementById('prev').disabled = i === 0; document.getElementById('next').disabled = i === N - 1 || (i === 0 && !unlocked);
     rings(false); if (lvl === 5) setTimeout(() => rings(true), 50);
     if (push) history.replaceState(null, '', '#' + (i + 1));
     tick();
@@ -640,11 +685,58 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
   document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
   document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); go(+b.dataset.go - 1); }));
-  deck.addEventListener('click', e => { if (!e.target.closest('a,button,.tile,.topbar')) go(cur + 1); });
+  deck.addEventListener('click', e => { if (!e.target.closest('a,button,.tile,.topbar,.qcard')) go(cur + 1); });
   let tx = null;
   addEventListener('touchstart', e => (tx = e.touches[0].clientX), { passive: true });
   addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
-  go(fromHash(), false);
+  /* cover gate: the journey starts only after the right answer */
+  const gate = document.getElementById('gate'), gmsg = document.getElementById('gmsg');
+  function nudge() {
+    gate.animate([{ translate: '0 0' }, { translate: '-10px 0' }, { translate: '10px 0' }, { translate: '-6px 0' }, { translate: '6px 0' }, { translate: '0 0' }], { duration: 450 });
+    if (!gmsg.classList.contains('wrong')) { gmsg.classList.add('wrong'); setTimeout(() => gmsg.classList.remove('wrong'), 1400); }
+  }
+  function setUnlocked(v) {
+    unlocked = v;
+    document.body.classList.toggle('unlocked', v);
+    gmsg.classList.remove('wrong'); gmsg.classList.toggle('right', v);
+    if (!v) gate.querySelectorAll('.opt').forEach(o => o.classList.remove('ok', 'bad'));
+    document.getElementById('next').disabled = cur === N - 1 || (cur === 0 && !v);
+  }
+  gate.querySelectorAll('.opt').forEach(o => o.addEventListener('click', e => {
+    e.stopPropagation();
+    if (unlocked) return;
+    if (o.hasAttribute('data-ok')) { gate.querySelectorAll('.opt').forEach(x => x.classList.remove('bad')); o.classList.add('ok'); setUnlocked(true); }
+    else { o.classList.add('bad'); gmsg.classList.add('wrong'); gate.animate([{ translate: '0 0' }, { translate: '-8px 0' }, { translate: '8px 0' }, { translate: '0 0' }], { duration: 350 }); setTimeout(() => { o.classList.remove('bad'); gmsg.classList.remove('wrong'); }, 1100); }
+  }));
+  document.getElementById('startBtn').addEventListener('click', e => { e.stopPropagation(); unlocked ? go(1) : nudge(); });
+  /* reset level: lock the quiz again and restart the clock from 0:00 */
+  document.getElementById('resetBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    setUnlocked(false);
+    t0 = Date.now(); lv0 = null;
+    go(0); tick();
+  });
+
+  /* language: flags switch every text (data-de holds the German version) */
+  const i18n = [...document.querySelectorAll('[data-de]')];
+  i18n.forEach(el => (el.dataset.en = el.innerHTML));
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    i18n.forEach(el => (el.innerHTML = l === 'de' ? el.dataset.de : el.dataset.en));
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+    document.querySelectorAll('.ring .cn').forEach(c => (c.textContent = T().conts[+c.dataset.i]));
+    renderLog();
+    try { localStorage.setItem('gq-lang', l); } catch (e) {}
+    go(cur, false);
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setLang(b.dataset.lang); }));
+
+  const start = fromHash();
+  if (start > 0) setUnlocked(true); // a link straight to a later slide skips the gate
+  cur = start;
+  setLang(lang);
+  go(start, false);
 })();
 </script>
 </body>
