@@ -254,7 +254,6 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 .tp.goal i { background: var(--gold); box-shadow: 0 0 0 4px var(--gold-l); }
 
 /* ---------- 8 · live vote + bonus ---------- */
-.s8 { display: grid; grid-template-columns: 1fr 330px; grid-template-rows: auto auto; column-gap: 28px; row-gap: 22px; align-content: center; }
 .vq { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .bigq { padding: 22px 30px 24px; }
 .bigq .chip { height: 28px; font-size: 12.5px; background: var(--ink); color: #fff; }
@@ -342,6 +341,130 @@ body.unlocked .qcard .xpflash { opacity: 1; transform: none; }
 @keyframes shake { 20%, 60% { translate: -8px 0; } 40%, 80% { translate: 8px 0; } }
 html[lang=de] .quad.q-test::after { content: 'NÄCHSTER TEST'; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .pop { opacity: 1; } }
+
+/* ---------- 2 · origin: poster -> app ---------- */
+.s-orig { display: grid; grid-template-columns: 590px 60px 1fr; grid-template-rows: auto 1fr; column-gap: 10px; row-gap: 14px; align-content: center; }
+.orig-head { grid-column: 1 / -1; }
+.orig-head h2 { font-size: 42px; }
+.orig-l, .orig-r { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.o-plan { display: flex; align-items: flex-start; gap: 12px; }
+.o-plan .chip { flex: none; height: 28px; font-size: 12px; margin-top: 2px; }
+.o-plan .chip.bad { background: var(--coral-l); color: #C7402F; } .o-plan .chip.good { background: var(--teal-l); color: #00806A; }
+.o-plan p { margin: 0; font-size: 15.5px; line-height: 1.42; color: #3D434A; }
+.o-plan p b { color: var(--ink); }
+.orig-arrow { align-self: center; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 26px; font-weight: 800; box-shadow: 0 0 0 6px #fff, var(--shadow); margin-top: 40px; }
+/* printed learning card */
+.stack { position: relative; height: 386px; margin: 2px 0 14px; }
+.pc { position: absolute; inset: 6px 22px 0 10px; border-radius: 14px; background: #FFFDF8; box-shadow: 0 1px 0 #E9E3D4, 0 18px 34px -16px rgba(60,45,10,.35), 0 0 0 1px rgba(17,17,17,.06); }
+.pc.back { padding: 12px 18px; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 800; letter-spacing: .08em; color: #1E2B6F; align-items: flex-start; }
+.pc.b2 { rotate: 4.5deg; translate: 18px -4px; background: #F7F3EA; }
+.pc.b1 { rotate: -5deg; translate: -6px 2px; background: #FBF8F1; }
+.pc .fl { width: 40px; height: 27px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.fl.fr { background: linear-gradient(90deg, #0055A4 33.3%, #fff 33.3% 66.6%, #EF4135 66.6%); }
+.fl.jp { background: radial-gradient(circle, #BC002D 0 7px, #fff 7.5px); }
+.pc.front { rotate: -1.5deg; padding: 16px 20px 12px; display: flex; flex-direction: column; gap: 10px; color: #1E2B6F;
+  background: linear-gradient(#FFFDF8, #FFFDF8) padding-box, repeating-linear-gradient(0deg, transparent 0 27px, rgba(30,43,111,.035) 27px 28px); }
+.pc .hole { position: absolute; left: 50%; top: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 1px 2px rgba(0,0,0,.25); }
+.pc .tape { position: absolute; right: -16px; top: 18px; width: 92px; height: 26px; rotate: 38deg; background: rgba(245,184,61,.45); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.pc-top { display: flex; align-items: center; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid #1E2B6F; }
+.eg-flag { flex: none; display: grid; grid-template-rows: 1fr 1fr 1fr; width: 58px; height: 38px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+.eg-flag i:nth-child(1) { background: #CE1126; } .eg-flag i:nth-child(2) { background: #fff; display: grid; place-items: center; } .eg-flag i:nth-child(3) { background: #111; }
+.eg-flag i b { width: 9px; height: 9px; border-radius: 50% 50% 2px 2px; background: #C09300; }
+.pc-t { display: block; font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: .04em; }
+.pc-top small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5B6596; }
+.pc-no { margin-left: auto; padding: 5px 10px; border: 1.5px dashed #9AA3C7; border-radius: 8px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5B6596; rotate: 3deg; }
+.pc-body { display: grid; grid-template-columns: 132px 1fr; gap: 14px; }
+.pc-map { height: 132px; border-radius: 10px; background: #E8F1FA; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(30,43,111,.1); }
+.pc-map svg { width: 100%; height: 100%; display: block; }
+.pc-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 0; }
+.pc-facts div { border-bottom: 1px dotted #C7CCE0; padding-bottom: 3px; }
+.pc-facts dt { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8189AE; }
+.pc-facts dd { margin: 1px 0 0; font-size: 13.5px; font-weight: 700; color: #1E2B6F; white-space: nowrap; }
+.pc-rank { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pc-rank div { padding: 6px 9px; border-radius: 8px; background: #EEF1FA; }
+.pc-rank span { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8189AE; }
+.pc-rank b { font-size: 15px; } .pc-rank em { font-style: normal; font-size: 11.5px; font-weight: 700; color: #5B6596; margin-left: 5px; }
+.pc-sights { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-sights span { padding: 4px 9px; border-radius: 99px; background: #FFF4DA; font-size: 12px; font-weight: 700; color: #7A5200; }
+.pc-foot { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; color: #8C93B5; }
+.probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.probs div { padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 13px; line-height: 1.35; color: #4B5157; }
+.probs b { display: block; font-size: 20px; color: #C7402F; letter-spacing: -.02em; }
+.verdict { margin: 0; font-size: 15.5px; font-weight: 700; }
+.verdict em { font-style: normal; color: #C7402F; }
+/* browser screenshot of the app */
+.browser { border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(17,17,17,.45), 0 0 0 1px rgba(17,17,17,.12); }
+.br-tabs { display: flex; align-items: flex-end; gap: 10px; height: 38px; padding: 0 12px; background: #DFE3E8; }
+.br-dots { display: flex; gap: 7px; align-self: center; margin-right: 8px; } .br-dots i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; } .br-dots i:nth-child(2) { background: #FEBC2E; } .br-dots i:nth-child(3) { background: #28C840; }
+.br-tab { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border-radius: 10px 10px 0 0; background: #F6F7F9; font-size: 13px; font-weight: 700; }
+.br-tab i { font-style: normal; color: var(--mute); margin-left: 14px; } .br-plus { align-self: center; color: #6B7280; font-size: 18px; font-weight: 700; }
+.br-bar { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; background: #F6F7F9; border-bottom: 1px solid #E3E6EA; }
+.br-nav { display: flex; gap: 12px; color: #6B7280; font-size: 16px; font-weight: 700; }
+.br-url { flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #E3E6EA, 0 0 0 4px rgba(0,201,167,.12); font-size: 16px; color: var(--mute); }
+.br-url b { color: var(--ink); } .br-url .p { color: var(--teal-d); font-weight: 700; } .br-url .lk { font-size: 12px; }
+.br-star { color: #6B7280; font-size: 18px; }
+.ap-top { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 18px; border-bottom: 1px solid #EEF0F2; }
+.ap-logo { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
+.ap-logo i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; font-style: normal; font-size: 16px; background: linear-gradient(135deg, #2BE0C0, var(--teal-d)); }
+.ap-logo b { color: var(--teal-d); }
+.ap-nav { display: flex; gap: 4px; margin-left: 10px; padding: 4px; border-radius: 12px; background: #F3F4F6; }
+.ap-nav span { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #4B5157; white-space: nowrap; }
+.ap-nav span.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.ap-nav em { font-style: normal; padding: 1px 6px; border-radius: 99px; background: var(--coral); color: #fff; font-size: 10px; font-weight: 800; }
+.ap-me { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; font-weight: 800; }
+.ap-me span { padding: 5px 9px; border-radius: 99px; background: #FFF4DA; color: #8A5E00; white-space: nowrap; }
+.ap-me i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-style: normal; background: var(--ink); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--teal); }
+.ap-body { display: grid; grid-template-columns: 1fr 218px; gap: 16px; padding: 16px 18px 18px; background: #FAFAF7; }
+.ap-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ap-h b { font-size: 19px; letter-spacing: -.02em; }
+.ap-f { display: flex; gap: 5px; } .ap-f span { padding: 4px 9px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #E6E3DB; font-size: 11.5px; font-weight: 700; color: #4B5157; } .ap-f span.on { background: var(--ink); color: #fff; box-shadow: none; }
+.ap-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ap-cat { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #ECE9E1, 0 0 0 1px #ECE9E1; }
+.ap-cat .ic { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 4px; border-radius: 11px; font-size: 19px; }
+.ap-cat b { font-size: 14.5px; } .ap-cat small { font-size: 11.5px; color: var(--mute); line-height: 1.3; }
+.ap-cat .chip { position: absolute; right: 10px; top: 11px; height: 20px; font-size: 9.5px; padding: 0 8px; }
+.ap-cat .pb { height: 6px; margin-top: 6px; border-radius: 99px; background: #EEF0F2; overflow: hidden; } .ap-cat .pb i { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
+.ap-cat.lock { background: #F6F5F1; } .ap-cat.lock b, .ap-cat.lock .ic { opacity: .55; }
+.ap-cat.hl { box-shadow: 0 3px 0 #E7B84E, 0 0 0 2px var(--gold); background: #FFFBF0; }
+.chip.lockc { background: #E9E7E1; color: #5E5A50; } .chip.newc { background: var(--coral); color: #fff; } .chip.gold { background: var(--gold); color: #3B2A00; }
+.ap-side { display: flex; flex-direction: column; gap: 10px; }
+.ap-box { padding: 11px 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #ECE9E1; }
+.ap-box h5 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 7px; font-size: 13.5px; }
+.ap-box h5 span { font-size: 10.5px; color: var(--teal-d); font-weight: 800; }
+.ap-lv { display: flex; align-items: center; gap: 9px; font-size: 11.5px; font-weight: 700; color: var(--mute); }
+.ap-lv i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-style: normal; font-size: 14px; font-weight: 800; color: var(--ink); background: conic-gradient(var(--teal) 0 83%, #E8EAEC 0); position: relative; }
+.ap-lv i::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: #fff; } .ap-lv i b { position: relative; }
+.ap-lv div b { display: block; color: var(--ink); font-size: 12.5px; }
+.ap-ct { display: grid; grid-template-columns: 58px 1fr 28px; align-items: center; gap: 6px; margin-top: 5px; font-size: 11px; font-weight: 700; }
+.ap-ct u { height: 6px; border-radius: 99px; background: #EEF0F2; overflow: hidden; text-decoration: none; } .ap-ct u i { display: block; height: 100%; border-radius: 99px; }
+.ap-ct span:last-child { text-align: right; color: var(--mute); }
+.ap-shop { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11.5px; font-weight: 700; }
+.ap-shop i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-style: normal; background: #F3F1EB; }
+.ap-shop span { margin-left: auto; padding: 2px 7px; border-radius: 99px; background: #FFF4DA; color: #8A5E00; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+
+/* ---------- last · thank you + questions ---------- */
+.s-end { display: grid; grid-template-columns: 1fr 300px; column-gap: 24px; row-gap: 16px; align-content: center; }
+.end-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.s-end .done-badge { height: 34px; font-size: 14px; }
+.s-end .thanks { margin: 10px 0 10px; font-size: 64px; }
+.end-row { display: flex; align-items: center; gap: 22px; }
+.s-end p.sub { margin: 0; max-width: 470px; font-size: 18px; color: var(--mute); }
+.s-end .btns { gap: 10px; }
+.s-end .btn { white-space: nowrap; height: 42px; padding: 0 16px; font-size: 14.5px; border-radius: 13px; }
+.s-end .btn.fill { box-shadow: 0 4px 0 #00806A; } .s-end .btn.outline { box-shadow: 0 4px 0 var(--ink); }
+.end-art { display: flex; align-items: center; gap: 30px; }
+.s-end .trophy { width: 116px; height: 116px; margin: 0; font-size: 58px; box-shadow: 0 0 0 6px #fff, 0 0 0 8px #F6D792, 0 18px 32px -14px rgba(200,140,0,.7); }
+.s-end .trophy::after { right: -34px; top: -6px; padding: 5px 10px; font-size: 13px; }
+.s-end .rings { gap: 12px; } .s-end .ring svg { width: 68px; height: 68px; } .s-end .ring span { font-size: 11.5px; white-space: nowrap; }
+.s-end .vq { gap: 12px; }
+.s-end .bigq { padding: 16px 24px 18px; } .s-end .bigq h2 { margin-top: 10px; font-size: 27px; }
+.s-end .tiles { gap: 10px; }
+.s-end .tile { padding: 10px 14px; font-size: 16px; } .s-end .tile em { width: 34px; height: 34px; font-size: 15px; }
+.s-end .tile .n { font-size: 13px; } .s-end .tile .n b { font-size: 20px; }
+.s-end .qrcard { padding: 14px 16px; justify-content: center; } .s-end .qrcard .qr { width: 176px; height: 176px; margin: 8px 0 4px; }
+.s-end .qrcard .tot { margin-top: 4px; } .s-end .qrcard .tot b { font-size: 30px; } .s-end .qrcard .row { margin-top: 6px; }
+.s-end .bonus .kicker { margin-bottom: 8px; }
+.s-end .qc { padding: 11px 14px 12px; } .s-end .qc p { font-size: 14px; }
 </style>
 </head>
 <body>
@@ -382,6 +505,46 @@ html[lang=de] .quad.q-test::after { content: 'NÄCHSTER TEST'; }
       <div class="opts"><button type="button" class="opt"><em>A</em>Sydney</button><button type="button" class="opt" data-ok><em>B</em>Canberra</button><button type="button" class="opt"><em>C</em>Melbourne</button><button type="button" class="opt"><em>D</em>Perth</button></div>
       <p class="gmsg" id="gmsg"><span class="m0" data-de="Wähle die richtige Antwort, um zu starten.">Pick the right answer to start.</span><span class="m1" data-de="Nicht ganz, versuch es nochmal! 🙈">Not quite, try again! 🙈</span><span class="m2" data-de="Richtig! Reise freigeschaltet 🎉 Weiter mit →">Correct! Journey unlocked 🎉 Use → to go on</span></p>
       <span class="xpflash">+10 XP</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · ORIGIN: one poster per country -> the app -->
+<section class="slide s-orig" data-level="1" data-label="Idea & target group">
+  <div class="orig-head">
+    <div class="kicker pop" data-de="So fing GeoQuest an">How GeoQuest started</div>
+    <h2 class="pop" data-de="Vom Lernposter &lt;em&gt;zur App&lt;/em&gt;">From learning poster <em>to app</em></h2>
+  </div>
+  <div class="orig-l">
+    <div class="o-plan pop"><span class="chip bad" data-de="❌ Der ursprüngliche Plan">❌ The original plan</span><p data-de="Ein &lt;b&gt;ausgedrucktes Lernposter&lt;/b&gt; für jedes Land und jede Region mit eigenen regierungsähnlichen Strukturen. Erstellen, ausdrucken, lernen.">One <b>printed learning poster</b> for every country and every region with its own government-like structures. Make it, print it, learn it.</p></div>
+    <div class="stack pop">
+      <div class="pc back b2"><i class="fl fr"></i><span data-de="FRANKREICH">FRANCE</span></div>
+      <div class="pc back b1"><i class="fl jp"></i><span>JAPAN</span></div>
+      <div class="pc front"><i class="hole"></i><i class="tape"></i>
+        <div class="pc-top"><div class="eg-flag"><i></i><i><b></b></i><i></i></div><div><b class="pc-t" data-de="ÄGYPTEN">EGYPT</b><small data-de="Arabische Republik Ägypten">Arab Republic of Egypt</small></div><span class="pc-no" data-de="Karte 1 / 250+">Card 1 / 250+</span></div>
+        <div class="pc-body"><div class="pc-map" id="egMap"></div><dl class="pc-facts"><div><dt data-de="Hauptstadt">Capital</dt><dd data-de="Kairo">Cairo</dd></div><div><dt data-de="Einwohner">Population</dt><dd data-de="112,5 Mio.">112.5 m</dd></div><div><dt data-de="Fläche">Area</dt><dd data-de="1.002.000 km²">1,002,000 km²</dd></div><div><dt data-de="Währung">Currency</dt><dd data-de="Ägypt. Pfund">Egyptian pound</dd></div><div><dt data-de="Amtssprache">Language</dt><dd data-de="Arabisch">Arabic</dd></div><div><dt data-de="Staatsform">Government</dt><dd data-de="Präsidialrepublik">Presidential rep.</dd></div><div><dt data-de="Höchster Berg">Highest peak</dt><dd data-de="Katharina 2.629 m">Mt Catherine 2,629 m</dd></div><div><dt data-de="Längster Fluss">Longest river</dt><dd data-de="Nil 6.650 km">Nile 6,650 km</dd></div></dl></div>
+        <div class="pc-rank"><div><span>HDI (UNDP)</span><b data-de="0,728">0.728</b><em>#100 / 193</em></div><div><span data-de="Pressefreiheit">Press freedom</span><b>154</b><em data-de="von 180">of 180</em></div><div><span data-de="BIP pro Kopf">GDP per capita</span><b data-de="4.217 USD">$4,217</b><em>#102 / 193</em></div></div>
+        <div class="pc-sights"><span data-de="🔺 Pyramiden von Gizeh">🔺 Pyramids of Giza</span><span data-de="👑 Tal der Könige">👑 Valley of the Kings</span><span data-de="🏛️ Karnak-Tempel">🏛️ Karnak Temple</span><span>📚 Bibliotheca Alexandrina</span><span data-de="🚢 Suezkanal">🚢 Suez Canal</span></div>
+        <div class="pc-foot"><span data-de="Quellen: UN, Weltbank, IMF, UNDP, RSF …">Sources: UN, World Bank, IMF, UNDP, RSF …</span><span data-de="Stand: Mai 2024">As of May 2024</span></div>
+      </div>
+    </div>
+    <div class="probs pop"><div><b>≈ 100</b><span data-de="Fakten pro Poster">facts per poster</span></div><div><b>195 +</b><span data-de="Staaten, plus Regionen mit eigener Regierung">states, plus regions with their own government</span></div><div><b data-de="jedes Jahr">every year</b><span data-de="ändern sich Zahlen und Rankings">figures and rankings change</span></div></div>
+    <p class="verdict pop" data-de="Zu schwierig und zu zeitintensiv zu erstellen, und &lt;em&gt;zu viel auf einmal zum Lernen.&lt;/em&gt;">Too difficult and too time-consuming to make, and <em>too much to learn at once.</em></p>
+  </div>
+  <div class="orig-arrow pop">→</div>
+  <div class="orig-r">
+    <div class="o-plan pop"><span class="chip good" data-de="✅ Die Lösung">✅ The solution</span><p data-de="Eine &lt;b&gt;Geografie-Web-App&lt;/b&gt;, die dieselben Fakten in kurze Quiz-Runden verwandelt: viele Kategorien, ein Shop und ein eigener Fortschrittsbereich.">A <b>geography web app</b> that turns the same facts into short quiz rounds: many categories, a shop and your own progress area.</p></div>
+    <div class="browser pop">
+      <div class="br-tabs"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-tab">🌍 GeoQuest · Quiz<i>×</i></span><span class="br-plus">+</span></div>
+      <div class="br-bar"><span class="br-nav"><span>←</span><span>→</span><span>↻</span></span><div class="br-url"><span class="lk">🔒</span><span>https://<b>geoquest.app</b><span class="p">/quiz</span></span></div><span class="br-star">☆</span></div>
+      <div class="ap-top"><div class="ap-logo"><i>🌍</i><span>Geo<b>Quest</b></span></div><div class="ap-nav"><span data-de="Start">Home</span><span class="on">Quiz</span><span data-de="Lernen">Learn</span><span data-de="Shop &lt;em&gt;Neu&lt;/em&gt;">Shop <em>New</em></span><span data-de="Mein Fortschritt">My progress</span></div><div class="ap-me"><span>🔥 5</span><span>🪙 1,240</span><i>N</i></div></div>
+      <div class="ap-body">
+        <div><div class="ap-h"><b data-de="Wähle dein Quiz">Choose your quiz</b><div class="ap-f"><span class="on" data-de="Alle">All</span><span data-de="Europa">Europe</span><span data-de="Afrika">Africa</span><span data-de="Asien">Asia</span><span data-de="Amerika">Americas</span></div></div><div class="ap-cats"><div class="ap-cat "><span class="ic" style="background:var(--teal-l)">🏙️</span><b data-de="Hauptstädte">Capitals</b><small data-de="10 Fragen · 4 Antworten">10 questions · 4 options</small><span class="chip live">Live</span><div class="pb"><i style="width:74%"></i></div></div><div class="ap-cat "><span class="ic" style="background:var(--coral-l)">🚩</span><b data-de="Flaggen">Flags</b><small data-de="Erkenne das Land an der Flagge">Spot the country by its flag</small><span class="chip soon" data-de="Bald">Soon</span></div><div class="ap-cat lock"><span class="ic" style="background:var(--blue-l)">🗺️</span><b data-de="Karten-Quiz">Map quiz</b><small data-de="Finde Länder auf der Karte">Find countries on the map</small><span class="chip lockc">🔒 Level 10</span></div><div class="ap-cat "><span class="ic" style="background:#EFEAFE">💱</span><b data-de="Währungen">Currencies</b><small data-de="Welche Währung, welches Land?">Which coin, which country?</small><span class="chip newc" data-de="Neu">New</span></div><div class="ap-cat lock"><span class="ic" style="background:var(--gold-l)">🏛️</span><b data-de="Sehenswürdigkeiten">Landmarks</b><small data-de="Pyramiden, Taj Mahal &amp; Co.">Pyramids, Taj Mahal & co.</small><span class="chip lockc">🔒 Premium</span></div><div class="ap-cat hl"><span class="ic" style="background:#FFF4DA">🗂️</span><b data-de="Länderkarten">Country cards</b><small data-de="Das Poster in 10-Fragen-Häppchen">The poster in 10-question bites</small><span class="chip gold">★ Poster</span></div></div></div>
+        <div class="ap-side">
+          <div class="ap-box"><h5><b data-de="Mein Fortschritt">My progress</b><span data-de="Alles →">View all →</span></h5><div class="ap-lv"><i><b>7</b></i><div><b>Globetrotter</b><span data-de="1.240 / 1.500 XP">1,240 / 1,500 XP</span></div></div><div class="ap-ct"><span data-de="Europa">Europe</span><u><i style="width:82%;background:var(--teal)"></i></u><span>82%</span></div><div class="ap-ct"><span data-de="Amerika">Americas</span><u><i style="width:68%;background:var(--blue)"></i></u><span>68%</span></div><div class="ap-ct"><span data-de="Asien">Asia</span><u><i style="width:57%;background:#7B61FF"></i></u><span>57%</span></div><div class="ap-ct"><span data-de="Afrika">Africa</span><u><i style="width:44%;background:var(--gold)"></i></u><span>44%</span></div><div class="ap-ct"><span data-de="Ozeanien">Oceania</span><u><i style="width:31%;background:var(--coral)"></i></u><span>31%</span></div></div>
+          <div class="ap-box"><h5><b>Shop</b><span data-de="Öffnen →">Open →</span></h5><div class="ap-shop"><i>👑</i><b>Premium</b><span data-de="4,99 €/Mon.">€4.99/mo</span></div><div class="ap-shop"><i>🎒</i><b data-de="Afrika-Paket">Africa pack</b><span>🪙 250</span></div><div class="ap-shop"><i>🎩</i><b data-de="Entdeckerhut">Explorer hat</b><span>🪙 250</span></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -528,8 +691,17 @@ html[lang=de] .quad.q-test::after { content: 'NÄCHSTER TEST'; }
   </div>
 </section>
 
-<!-- 8 · QUESTION FOR YOU: live vote via QR + bonus questions -->
-<section class="slide s8" data-level="4" data-label="Next steps">
+<!-- LAST · THANK YOU + QUESTIONS (live vote via QR) -->
+<section class="slide s-end" data-level="5" data-label="Complete">
+  <div class="confetti" id="confetti"></div>
+  <div class="end-top">
+    <div>
+      <span class="done-badge pop" data-de="🏆 Check-in geschafft · &lt;b&gt;+500 XP&lt;/b&gt;">🏆 Check-in complete · <b>+500 XP</b></span>
+      <div class="thanks pop" data-de="Danke! &lt;em&gt;Fragen?&lt;/em&gt;">Thank you! <em>Questions?</em></div>
+      <div class="end-row pop"><p class="sub" data-de="Alle vier Level geschafft. Euer Feedback ist die nächste Quest.">All four levels done. Your feedback is the next quest.</p><div class="btns"><a class="btn fill" href="https://miro.com/app/board/uXjVEU-H9NM=/" target="_blank" rel="noopener" data-de="Miro-Board öffnen &lt;span&gt;↗&lt;/span&gt;">Open Miro board <span>↗</span></a><button class="btn outline" type="button" data-go="1" data-de="Nochmal spielen ↺">Play again ↺</button></div></div>
+    </div>
+    <div class="end-art"><div class="trophy pop">🏆</div><div class="rings pop" id="rings"></div></div>
+  </div>
   <div class="vq">
     <div class="card bigq pop"><span class="chip" data-de="❓ Frage an euch · stimmt live ab">❓ Question for you · vote live</span>
       <h2 data-de="Wie würdet ihr die Web-App strukturieren, damit ich die Grundarchitektur der Features früh festlegen und mein MVP &lt;em&gt;wirklich klein halten kann?&lt;/em&gt;">How would you structure the web app so that I can fix the basic architecture of the features early and keep my MVP <em>really small?</em></h2></div>
@@ -555,21 +727,6 @@ html[lang=de] .quad.q-test::after { content: 'NÄCHSTER TEST'; }
       <div class="card qc pop"><h3><span class="e">🤖</span><span data-de="KI im MVP">AI in the MVP</span></h3><p data-de="Wo könnte KI Mehrwert bringen, ohne falsche Fakten zu riskieren (Tipps, Fun Facts aus geprüften Daten, personalisiertes Üben)?">Where could AI add value without risking wrong facts (hints, fun facts from verified data, personalised practice)?</p></div>
       <div class="card qc pop"><h3><span class="e">⏱️</span><span data-de="Scope vs. Zeit">Scope vs. time</span></h3><p data-de="Was würdet ihr zuerst streichen, um Ende Januar zu schaffen?">What would you cut first to hit end of January?</p></div>
     </div>
-  </div>
-</section>
-
-<!-- 10 · THANK YOU -->
-<section class="slide s10" data-level="5" data-label="Complete">
-  <div class="confetti" id="confetti"></div>
-  <div>
-    <span class="done-badge pop" data-de="🏆 Check-in geschafft · &lt;b&gt;+500 XP&lt;/b&gt;">🏆 Check-in complete · <b>+500 XP</b></span>
-    <div class="thanks pop" data-de="Danke!&lt;br&gt;&lt;em&gt;Fragen?&lt;/em&gt;">Thank you!<br><em>Questions?</em></div>
-    <p class="sub pop" data-de="Alle vier Level geschafft. Euer Feedback ist die nächste Quest.">All four levels done. Your feedback is the next quest.</p>
-    <div class="btns pop"><a class="btn fill" href="https://miro.com/app/board/uXjVEU-H9NM=/" target="_blank" rel="noopener" data-de="Miro-Board öffnen &lt;span&gt;↗&lt;/span&gt;">Open Miro board <span>↗</span></a><button class="btn outline" type="button" data-go="1" data-de="Nochmal spielen ↺">Play again ↺</button></div>
-  </div>
-  <div>
-    <div class="trophy pop">🏆</div>
-    <div class="rings pop" id="rings"></div>
   </div>
 </section>
 
@@ -645,6 +802,9 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
     document.getElementById('log').innerHTML = ['D', 'F', 'V'].map((k, i) => `<div class="card col pop" style="--d:${4 + i}"><h4><i style="background:${COLC[i]}"></i><div>${T().cols[i][0]}<small>${T().cols[i][1]}</small></div></h4><ul class="clean">${H.filter(h => h[0][0] === k).map(h => `<li class="${HOT.includes(h[0]) ? 'hot' : ''}"><b>${h[0]}</b>${lang === 'de' ? HDE[h[0]] : h[3]}</li>`).join('')}</ul></div>`).join('');
     document.querySelectorAll('#amap .hp').forEach(el => { const id = el.textContent; el.title = lang === 'de' ? HDE[id] : H.find(h => h[0] === id)[3]; });
   };
+
+  /* Egypt mini map on the learning card */
+  document.getElementById('egMap').innerHTML = `<svg viewBox="546 112 70 64" preserveAspectRatio="xMidYMid slice">${WORLD.paths.map(([d, , iso]) => `<path d="${d}" fill="${iso === 'EGY' ? '#F5B83D' : '#F3EFE6'}" stroke="${iso === 'EGY' ? '#1E2B6F' : '#C9C3B4'}" stroke-width="${iso === 'EGY' ? .7 : .35}" stroke-linejoin="round"/>`).join('')}<text x="${WORLD.cities.Cairo[0] + 2.5}" y="${WORLD.cities.Cairo[1] + 1.4}" font-size="4" font-weight="800" fill="#1E2B6F" font-family="inherit" data-de="★ Kairo">★ Cairo</text></svg>`;
 
   /* continent rings */
   const R = 38, L = 2 * Math.PI * R;
