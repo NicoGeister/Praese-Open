@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GeoQuest · Vote</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #111; --mute: #6B7280; --teal: #00C9A7; --teal-d: #00A88B; --teal-l: #DDF8F2; --gold: #F5B83D; --coral: #FF6B5B; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(600px 300px at 100% 0%, #E8FBF6, transparent 70%), #FAFAF7; }
+main { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; }
+.brand i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; font-style: normal; background: linear-gradient(135deg, #2BE0C0, var(--teal-d)); }
+.brand b { color: var(--teal-d); }
+.lang { display: flex; gap: 4px; }
+.lang button { border: 0; padding: 6px 9px; border-radius: 9px; background: #fff; font: inherit; font-size: 12px; font-weight: 800; color: var(--mute); box-shadow: 0 0 0 1px rgba(17,17,17,.1); }
+.lang button.on { background: var(--ink); color: #fff; }
+.chip { display: inline-block; padding: 5px 11px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+h1 { margin: 14px 0 22px; font-size: 25px; line-height: 1.2; letter-spacing: -.02em; }
+h1 em { font-style: normal; color: var(--teal-d); }
+.opts { display: grid; gap: 12px; }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 16px; border: 0; border-radius: 18px; background: #fff; text-align: left; font: inherit; font-size: 17px; font-weight: 700; color: var(--ink);
+  box-shadow: 0 4px 0 #E4E1D8, 0 0 0 2px #ECE9E1; cursor: pointer; transition: transform .1s; }
+.opt:active { transform: translateY(2px); }
+.opt em { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #F1EFE9; font-style: normal; font-weight: 800; }
+.opt.on { background: var(--teal-l); box-shadow: 0 4px 0 var(--teal-d), 0 0 0 2.5px var(--teal); }
+.opt.on em { background: var(--teal); color: #fff; }
+.msg { min-height: 24px; margin-top: 18px; font-size: 15px; font-weight: 700; text-align: center; color: var(--mute); }
+.msg.ok { color: var(--teal-d); } .msg.err { color: var(--coral); }
+.foot { margin-top: 26px; font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand"><i>🌍</i><span>Geo<b>Quest</b></span></div><div class="lang"><button data-l="en">EN</button><button data-l="de">DE</button></div></div>
+  <span class="chip" id="chip"></span>
+  <h1 id="q"></h1>
+  <div class="opts" id="opts"></div>
+  <p class="msg" id="msg"></p>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+(() => {
+  const TOPIC = 'geoquest-checkin-290898a072';
+  const TX = {
+    en: { chip: '❓ QUESTION FOR YOU', q: 'How would you structure the web app so that I can fix the basic architecture early and keep my MVP <em>really small?</em>',
+      o: ['Feature-based folders (quiz / results / progress)', 'Start with one page + state machine for the quiz flow', 'Data layer first (question pool + API), UI later', 'Something else? Tell me! 🙋'],
+      sent: c => `Thanks! You voted ${c}. Tap another answer to change it.`, sending: 'Sending …', err: 'Could not send. Please try again.',
+      foot: 'Anonymous: only your answer and a random device ID are sent. No right answer, it is a conversation starter.' },
+    de: { chip: '❓ FRAGE AN EUCH', q: 'Wie würdet ihr die Web-App strukturieren, damit ich die Grundarchitektur früh festlegen und mein MVP <em>wirklich klein halten kann?</em>',
+      o: ['Ordner nach Features (Quiz / Ergebnisse / Fortschritt)', 'Mit einer Seite + State Machine für den Quiz-Ablauf starten', 'Erst die Datenschicht (Fragen-Pool + API), UI später', 'Etwas anderes? Sagt es mir! 🙋'],
+      sent: c => `Danke! Du hast ${c} gewählt. Tippe eine andere Antwort, um sie zu ändern.`, sending: 'Wird gesendet …', err: 'Senden fehlgeschlagen. Bitte nochmal versuchen.',
+      foot: 'Anonym: Es werden nur deine Antwort und eine zufällige Geräte-ID gesendet. Es gibt keine richtige Antwort, es ist ein Gesprächsanstoß.' }
+  };
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let id = store.get('gq-voter');
+  if (!id) { id = Math.random().toString(36).slice(2, 12); store.set('gq-voter', id); }
+  const qp = new URLSearchParams(location.search).get('lang');
+  let lang = ['en', 'de'].includes(qp) ? qp : store.get('gq-lang') || ((navigator.language || '').startsWith('de') ? 'de' : 'en');
+  let choice = store.get('gq-vote-choice'), state = choice ? 'sent' : '';
+  const msg = document.getElementById('msg');
+  function render() {
+    const t = TX[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('chip').textContent = t.chip;
+    document.getElementById('q').innerHTML = t.q;
+    document.getElementById('foot').textContent = t.foot;
+    document.getElementById('opts').innerHTML = t.o.map((o, i) => `<button class="opt${choice === 'ABCD'[i] ? ' on' : ''}" data-c="${'ABCD'[i]}"><em>${'ABCD'[i]}</em>${o}</button>`).join('');
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+    msg.className = 'msg' + (state === 'sent' ? ' ok' : state === 'err' ? ' err' : '');
+    msg.textContent = state === 'sent' ? t.sent(choice) : state === 'sending' ? t.sending : state === 'err' ? t.err : '';
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; store.set('gq-lang', lang); render(); }));
+  document.getElementById('opts').addEventListener('click', async e => {
+    const b = e.target.closest('.opt'); if (!b) return;
+    const c = b.dataset.c; state = 'sending'; choice = c; render();
+    try {
+      const r = await fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: id + '|' + c });
+      if (!r.ok) throw new Error(r.status);
+      store.set('gq-vote-choice', c); state = 'sent';
+    } catch (err) { state = 'err'; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
