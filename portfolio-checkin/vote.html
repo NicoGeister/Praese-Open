@@ -37,7 +37,7 @@ h1 em { font-style: normal; color: var(--teal-d); }
 </head>
 <body>
 <main>
-  <div class="top"><div class="brand"><i>🌍</i><span>Geo<b>Quest</b></span></div><div class="lang"><button data-l="en">EN</button><button data-l="de">DE</button></div></div>
+  <div class="top"><div class="brand"><i>🌍</i><span>Geo<b>Quest</b></span></div><div class="lang"><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="tr">TR</button></div></div>
   <span class="chip" id="chip"></span>
   <h1 id="q"></h1>
   <div class="opts" id="opts"></div>
@@ -55,13 +55,19 @@ h1 em { font-style: normal; color: var(--teal-d); }
     de: { chip: '❓ FRAGE AN EUCH', q: 'Wie würdet ihr die Web-App strukturieren, damit ich die Grundarchitektur früh festlegen und mein MVP <em>wirklich klein halten kann?</em>',
       o: ['Ordner nach Features (Quiz / Ergebnisse / Fortschritt)', 'Mit einer Seite + State Machine für den Quiz-Ablauf starten', 'Erst die Datenschicht (Fragen-Pool + API), UI später', 'Etwas anderes? Sagt es mir! 🙋'],
       sent: c => `Danke! Du hast ${c} gewählt. Tippe eine andere Antwort, um sie zu ändern.`, sending: 'Wird gesendet …', err: 'Senden fehlgeschlagen. Bitte nochmal versuchen.',
-      foot: 'Anonym: Es werden nur deine Antwort und eine zufällige Geräte-ID gesendet. Es gibt keine richtige Antwort, es ist ein Gesprächsanstoß.' }
+      foot: 'Anonym: Es werden nur deine Antwort und eine zufällige Geräte-ID gesendet. Es gibt keine richtige Antwort, es ist ein Gesprächsanstoß.' },
+    tr: { chip: '❓ SİZE BİR SORU', q: "Özelliklerin temel mimarisini erkenden sabitleyip MVP'mi <em>gerçekten küçük tutabilmem</em> için web uygulamasını nasıl yapılandırırdınız?",
+      o: ['Özelliklere göre klasörler (quiz / sonuçlar / ilerleme)', 'Tek sayfa + quiz akışı için state machine ile başla', 'Önce veri katmanı (soru havuzu + API), arayüz sonra', 'Başka bir şey mi? Söyleyin! 🙋'],
+      sent: c => `Teşekkürler! ${c} seçeneğini oyladın. Değiştirmek için başka bir cevaba dokun.`, sending: 'Gönderiliyor …', err: 'Gönderilemedi. Lütfen tekrar dene.',
+      foot: 'Anonim: Yalnızca cevabın ve rastgele bir cihaz kimliği gönderilir. Doğru cevap yok, bu bir sohbet başlatıcı.' }
   };
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   let id = store.get('gq-voter');
   if (!id) { id = Math.random().toString(36).slice(2, 12); store.set('gq-voter', id); }
   const qp = new URLSearchParams(location.search).get('lang');
-  let lang = ['en', 'de'].includes(qp) ? qp : store.get('gq-lang') || ((navigator.language || '').startsWith('de') ? 'de' : 'en');
+  const nl = (navigator.language || '').slice(0, 2);
+  let lang = ['en', 'de', 'tr'].includes(qp) ? qp : store.get('gq-lang') || (['de', 'tr'].includes(nl) ? nl : 'en');
+  if (!TX[lang]) lang = 'en';
   let choice = store.get('gq-vote-choice'), state = choice ? 'sent' : '';
   const msg = document.getElementById('msg');
   function render() {
