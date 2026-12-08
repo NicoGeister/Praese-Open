@@ -294,6 +294,18 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
 .qc h3 .e { font-size: 20px; }
 .qc p { margin: 0; font-size: 14.5px; line-height: 1.4; color: #3D434A; }
 
+.bigq .prob { margin: 10px 0 0; font-size: 15.5px; font-weight: 600; color: var(--mute); } .bigq .prob b { color: var(--coral); }
+.qgrid { grid-template-columns: 1fr 1fr 1fr 1.35fr; }
+.thoughts { display: flex; flex-direction: column; gap: 6px; padding: 11px 14px 12px; background: linear-gradient(180deg, #fff, var(--teal-l)); box-shadow: 0 0 0 2px var(--teal), 0 4px 0 var(--teal-d); }
+.thoughts .th-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.thoughts h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; }
+.thoughts h3 b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--teal); color: #fff; font-size: 12px; display: grid; place-items: center; }
+.thoughts .vreset { padding: 4px 9px; font-size: 11.5px; white-space: nowrap; background: #fff; }
+#thlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; max-height: 92px; overflow-y: auto; }
+#thlist li { padding: 5px 9px; border-radius: 9px; background: #fff; font-size: 13px; font-weight: 600; line-height: 1.35; box-shadow: 0 0 0 1px var(--line); animation: thin .5s; }
+@keyframes thin { from { opacity: 0; transform: translateY(-6px); } }
+.th-empty { margin: 0; font-size: 13px; color: var(--mute); }
+.thoughts.has .th-empty { display: none; }
 /* ---------- 10 · level complete ---------- */
 .slide.s10 { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
 .done-badge { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 99px; background: var(--gold-l); color: #8A5E00; font-size: 17px; font-weight: 800; box-shadow: inset 0 0 0 2px #F6D792; }
@@ -705,12 +717,13 @@ html[lang=tr] .quad.q-test::after { content: 'SIRADAKİ TEST'; }
   </div>
   <div class="vq">
     <div class="card bigq pop"><span class="chip" data-de="❓ Frage an euch · stimmt live ab" data-tr="❓ Size bir soru · canlı oylayın">❓ Question for you · vote live</span>
-      <h2 data-de="Wie würdet ihr die Web-App strukturieren, damit ich die Grundarchitektur der Features früh festlegen und mein MVP &lt;em&gt;wirklich klein halten kann?&lt;/em&gt;" data-tr="Özelliklerin temel mimarisini erkenden sabitleyip MVP&#x27;mi &lt;em&gt;gerçekten küçük tutabilmem&lt;/em&gt; için web uygulamasını nasıl yapılandırırdınız?">How would you structure the web app so that I can fix the basic architecture of the features early and keep my MVP <em>really small?</em></h2></div>
+      <p class="prob" data-de="Mein eigentliches Problem: &lt;b&gt;zu viele Ideen 💡&lt;/b&gt;, kein klarer Weg, keine Struktur." data-tr="Asıl sorunum: &lt;b&gt;çok fazla fikir 💡&lt;/b&gt;, net bir yol yok, yapı yok.">My real problem: <b>too many ideas 💡</b>, no clear path, no structure.</p>
+      <h2 data-de="Was ist der klügste Plan für mein MVP bis &lt;em&gt;Ende Januar?&lt;/em&gt;" data-tr="Ocak sonuna kadar MVP&#x27;m için &lt;em&gt;en akıllıca plan&lt;/em&gt; ne?">What is the smartest plan for my MVP by <em>end of January?</em></h2></div>
     <div class="tiles" id="vtiles">
-    <div class="tile pop" data-c="A"><span class="bar"></span><em>A</em><span class="tx" data-de="Ordner nach Features (Quiz / Ergebnisse / Fortschritt)" data-tr="Özelliklere göre klasörler (quiz / sonuçlar / ilerleme)">Feature-based folders (quiz / results / progress)</span><span class="n"><b>0</b>0 %</span></div>
-    <div class="tile pop" data-c="B"><span class="bar"></span><em>B</em><span class="tx" data-de="Mit einer Seite + State Machine für den Quiz-Ablauf starten" data-tr="Tek sayfa + quiz akışı için state machine ile başla">Start with one page + state machine for the quiz flow</span><span class="n"><b>0</b>0 %</span></div>
-    <div class="tile pop" data-c="C"><span class="bar"></span><em>C</em><span class="tx" data-de="Erst die Datenschicht (Fragen-Pool + API), UI später" data-tr="Önce veri katmanı (soru havuzu + API), arayüz sonra">Data layer first (question pool + API), UI later</span><span class="n"><b>0</b>0 %</span></div>
-    <div class="tile other pop" data-c="D"><span class="bar"></span><em>D</em><span class="tx" data-de="Etwas anderes? Sagt es mir! 🙋" data-tr="Başka bir şey mi? Söyleyin! 🙋">Something else? Tell me! 🙋</span><span class="n"><b>0</b>0 %</span></div>
+    <div class="tile pop" data-c="A"><span class="bar"></span><em>A</em><span class="tx" data-de="🎯 Nur Hauptstädte-Quiz, dafür richtig fertig &amp; live" data-tr="🎯 Sadece başkentler quizi, ama gerçekten bitmiş ve yayında">🎯 Capitals quiz only, but really finished &amp; live</span><span class="n"><b>0</b>0 %</span></div>
+    <div class="tile pop" data-c="B"><span class="bar"></span><em>B</em><span class="tx" data-de="👤 Hauptstädte + Account mit einfachem Avatar" data-tr="👤 Başkentler + basit avatarlı hesap">👤 Capitals + account with a simple avatar</span><span class="n"><b>0</b>0 %</span></div>
+    <div class="tile pop" data-c="C"><span class="bar"></span><em>C</em><span class="tx" data-de="🗺️ Erst Zielbild &amp; Seitenstruktur festlegen, dann nur Hauptstädte bauen" data-tr="🗺️ Önce nihai hedefi ve sayfa yapısını belirle, sonra sadece başkentleri yap">🗺️ First fix the end goal &amp; page structure, then build only capitals</span><span class="n"><b>0</b>0 %</span></div>
+    <div class="tile pop" data-c="D"><span class="bar"></span><em>D</em><span class="tx" data-de="🧪 Ende Januar ist zu knapp: Klick-Prototyp statt echter App" data-tr="🧪 Ocak sonu çok dar: gerçek uygulama yerine tıklanabilir prototip">🧪 End of January is too tight: clickable prototype instead of an app</span><span class="n"><b>0</b>0 %</span></div>
     </div>
   </div>
   <div class="card qrcard pop">
@@ -721,12 +734,13 @@ html[lang=tr] .quad.q-test::after { content: 'SIRADAKİ TEST'; }
     <div class="row"><span class="vstat" id="vstat"><i></i><span class="on" data-tr="Canlı">Live</span><span class="off" data-de="Verbinde …" data-tr="Bağlanıyor …">Connecting …</span></span><button class="vreset" type="button" id="vreset" data-de="↺ Zurücksetzen" data-tr="↺ Sıfırla">↺ Reset votes</button></div>
   </div>
   <div class="bonus">
-    <div class="kicker pop" data-de="Bonusrunde 🎯 &lt;span class=&quot;t&quot;&gt;wenn Zeit bleibt&lt;/span&gt;" data-tr="Bonus tur 🎯 &lt;span class=&quot;t&quot;&gt;zaman kalırsa&lt;/span&gt;">Bonus round 🎯 <span class="t">if time allows</span></div>
+    <div class="kicker pop" data-de="Offene Runde 🎤 &lt;span class=&quot;t&quot;&gt;nach der Abstimmung: sagt frei, was ihr denkt&lt;/span&gt;" data-tr="Açık tur 🎤 &lt;span class=&quot;t&quot;&gt;oylamadan sonra: düşündüğünüzü söyleyin&lt;/span&gt;">Open round 🎤 <span class="t">after the vote: say freely what you think</span></div>
     <div class="qgrid">
-      <div class="card qc pop"><h3><span class="e">📊</span><span data-de="D1 &amp;amp; D3 messen" data-tr="D1 ve D3&#x27;ü ölçmek">Measuring D1 &amp; D3</span></h3><p data-de="Wie messe ich Wiederkehr ohne Login und ohne persönliche Daten (anonyme ID, datenschutzfreundliche Analytics)?" data-tr="Giriş olmadan ve kişisel veri kullanmadan geri dönüşleri nasıl ölçebilirim (anonim ID, gizlilik dostu analitik)?">How can I measure return visits without login and without personal data (anonymous ID, privacy-friendly analytics)?</p></div>
-      <div class="card qc pop"><h3><span class="e">🗺️</span><span data-de="Fragen-Pool" data-tr="Soru havuzu">Question pool</span></h3><p data-de="Welchen Geografie-Datenquellen oder APIs würdet ihr vertrauen (Lizenz, Genauigkeit, umstrittene Hauptstädte)?" data-tr="Hangi coğrafya veri kaynaklarına veya API&#x27;lere güvenirdiniz (lisans, doğruluk, tartışmalı başkentler)?">Which geography data sources or APIs would you trust (licence, accuracy, disputed capitals)?</p></div>
-      <div class="card qc pop"><h3><span class="e">🤖</span><span data-de="KI im MVP" data-tr="MVP&#x27;de AI">AI in the MVP</span></h3><p data-de="Wo könnte KI Mehrwert bringen, ohne falsche Fakten zu riskieren (Tipps, Fun Facts aus geprüften Daten, personalisiertes Üben)?" data-tr="AI, yanlış bilgi riski olmadan nerede değer katabilir (ipuçları, doğrulanmış verilerden ilginç bilgiler, kişiselleştirilmiş alıştırma)?">Where could AI add value without risking wrong facts (hints, fun facts from verified data, personalised practice)?</p></div>
-      <div class="card qc pop"><h3><span class="e">⏱️</span><span data-de="Scope vs. Zeit" data-tr="Kapsam vs. zaman">Scope vs. time</span></h3><p data-de="Was würdet ihr zuerst streichen, um Ende Januar zu schaffen?" data-tr="Ocak sonunu yakalamak için ilk neyi çıkarırdınız?">What would you cut first to hit end of January?</p></div>
+      <div class="card qc pop"><h3><span class="e">✂️</span><span data-de="Was parken?" data-tr="Neyi beklet?">Park it</span></h3><p data-de="Welche meiner Ideen würdet ihr fürs MVP komplett parken: Shop, Avatare, weitere Kategorien, KI?" data-tr="MVP için hangi fikirlerimi tamamen beklemeye alırdınız: mağaza, avatarlar, diğer kategoriler, AI?">Which of my ideas would you park completely for the MVP: shop, avatars, more categories, AI?</p></div>
+      <div class="card qc pop"><h3><span class="e">🏗️</span><span data-de="Grundgerüst zuerst" data-tr="Önce iskelet">Skeleton first</span></h3><p data-de="Was muss die Seitenstruktur von Anfang an können, damit ich später nicht umbaue (Navigation, Nutzerbereich, Kategorien)?" data-tr="Sonradan yeniden kurmamak için sayfa yapısı ilk günden neyi desteklemeli (navigasyon, kullanıcı alanı, kategoriler)?">What must the page structure support from day one so I do not rebuild later (navigation, user area, categories)?</p></div>
+      <div class="card qc pop"><h3><span class="e">🗂️</span><span data-de="Ideen bändigen" data-tr="Fikirleri yönetmek">Taming ideas</span></h3><p data-de="Wie haltet ihr neue Ideen fest, ohne euch zu verzetteln: Backlog, MoSCoW, Ideen-Parkplatz?" data-tr="Yeni fikirleri dağılmadan nasıl kaydedersiniz: backlog, MoSCoW, fikir otoparkı?">How do you capture new ideas without getting lost: backlog, MoSCoW, an idea parking lot?</p></div>
+      <div class="card thoughts pop"><div class="th-h"><h3><span class="e">💬</span><span data-de="Eure Gedanken" data-tr="Düşünceleriniz">Your thoughts</span> <b id="thn">0</b></h3><button class="vreset" type="button" id="thcopy" data-de="📋 Alles kopieren" data-tr="📋 Tümünü kopyala">📋 Copy all</button></div>
+        <ul id="thlist"></ul><p class="th-empty" data-de="Nach der Abstimmung am Handy einen Gedanken tippen, anonym." data-tr="Oyladıktan sonra telefonundan bir düşünce yaz, anonim.">After voting, type a thought on your phone, anonymously.</p></div>
     </div>
   </div>
 </section>
@@ -827,8 +841,15 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
   cf.innerHTML = Array.from({ length: 70 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${CC[i % CC.length]};--t:${2.4 + Math.random() * 2}s;--dl:${Math.random() * 1.2}s;--x:${(Math.random() - .5) * 200}px;--r:${(Math.random() - .5) * 900}deg;${Math.random() > .5 ? 'border-radius:50%;width:10px;height:10px;' : ''}"></i>`).join('');
 
   /* live vote: phones post "deviceId|choice" to an ntfy.sh topic (vote.html), this slide listens and counts the latest choice per device */
-  const VTOPIC = 'geoquest-checkin-290898a072', vtiles = [...document.querySelectorAll('#vtiles .tile')];
-  let votes = {}, vsrc = null, vtimer = null;
+  const VTOPIC = 'geoquest-mvp-750f0bec80', vtiles = [...document.querySelectorAll('#vtiles .tile')];
+  let votes = {}, thoughts = [], vsrc = null, vtimer = null;
+  const thBox = document.querySelector('.thoughts'), thList = document.getElementById('thlist');
+  function thRender(fresh) {
+    thList.innerHTML = '';
+    thoughts.slice().reverse().forEach(t => { const li = document.createElement('li'); li.textContent = t.text; if (t.id !== fresh) li.style.animation = 'none'; thList.appendChild(li); });
+    document.getElementById('thn').textContent = thoughts.length;
+    thBox.classList.toggle('has', thoughts.length > 0);
+  }
   const vSince = () => { try { return +localStorage.getItem('gq-vote-since') || 0; } catch (e) { return 0; } };
   if (!vSince()) { try { localStorage.setItem('gq-vote-since', Math.floor(Date.now() / 1000)); } catch (e) {} }
   function vRender(changed) {
@@ -855,15 +876,25 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
       try {
         const m = JSON.parse(e.data);
         if (m.event !== 'message' || m.time < vSince()) return;
-        const [id, c] = String(m.message || '').split('|');
+        const [id, c, ...rest] = String(m.message || '').split('|');
+        if (id && c === 'T') { const text = rest.join('|').trim().slice(0, 200); if (text && !thoughts.some(t => t.id === m.id)) { thoughts.push({ id: m.id, text }); thRender(m.id); } return; }
         if (!id || !/^[ABCD]$/.test(c) || votes[id] === c) return;
         votes[id] = c; vRender(c);
       } catch (err) {}
     };
   }
-  function vReset() { try { localStorage.setItem('gq-vote-since', Math.floor(Date.now() / 1000)); } catch (e) {} votes = {}; vRender(); vConnect(); }
+  function vReset() { try { localStorage.setItem('gq-vote-since', Math.floor(Date.now() / 1000)); } catch (e) {} votes = {}; thoughts = []; vRender(); thRender(); vConnect(); }
   document.getElementById('vreset').addEventListener('click', e => { e.stopPropagation(); vReset(); });
-  vRender(); vConnect();
+  document.getElementById('thcopy').addEventListener('click', async e => {
+    e.stopPropagation();
+    const b = e.currentTarget, n = { A: 0, B: 0, C: 0, D: 0 }; Object.values(votes).forEach(c => n[c]++);
+    const tot = Object.keys(votes).length, q = document.querySelector('.s-end .bigq h2').textContent;
+    const txt = [`GeoQuest check-in · ${new Date().toLocaleString()}`, '', q, ...vtiles.map(t => `${t.dataset.c}) ${t.querySelector('.tx').textContent}: ${n[t.dataset.c]} (${tot ? Math.round(n[t.dataset.c] / tot * 100) : 0} %)`), '', `💬 (${thoughts.length})`, ...thoughts.map(t => `- ${t.text}`)].join('\n');
+    try { await navigator.clipboard.writeText(txt); b.textContent = '✓'; }
+    catch (err) { const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); l.download = 'geoquest-feedback.txt'; l.click(); b.textContent = '⬇'; }
+    setTimeout(() => (b.innerHTML = b.dataset[lang] ?? b.dataset.en), 1500);
+  });
+  vRender(); thRender(); vConnect();
 
   /* timer: total since the journey started, and time in the current level vs. its timebox */
   let t0 = null, lv0 = null, lvAt = 0;
@@ -915,7 +946,7 @@ const WORLD={"w":1000,"h":437.4,"paths":[["M990.6 301.1L990.1 302.9L988.0 303.8L
   document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
   document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); go(+b.dataset.go - 1); }));
-  deck.addEventListener('click', e => { if (!e.target.closest('a,button,.topbar,.qcard,.qrcard')) go(cur + 1); });
+  deck.addEventListener('click', e => { if (!e.target.closest('a,button,.topbar,.qcard,.qrcard,.thoughts')) go(cur + 1); });
   let tx = null;
   addEventListener('touchstart', e => (tx = e.touches[0].clientX), { passive: true });
   addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });

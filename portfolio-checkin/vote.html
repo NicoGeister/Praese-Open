@@ -32,6 +32,13 @@ h1 em { font-style: normal; color: var(--teal-d); }
 .opt.on em { background: var(--teal); color: #fff; }
 .msg { min-height: 24px; margin-top: 18px; font-size: 15px; font-weight: 700; text-align: center; color: var(--mute); }
 .msg.ok { color: var(--teal-d); } .msg.err { color: var(--coral); }
+.prob { margin: 12px 0 -10px; font-size: 14.5px; font-weight: 600; color: var(--mute); }
+.th { margin-top: 26px; padding: 16px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 2px var(--teal); }
+.th label { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 800; }
+.th textarea { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: #F4F2EC; font: inherit; font-size: 16px; resize: vertical; }
+.th textarea:focus { outline: 2px solid var(--teal); }
+.send { width: 100%; margin-top: 10px; padding: 13px; border: 0; border-radius: 13px; background: var(--teal); color: #fff; font: inherit; font-size: 16px; font-weight: 800; box-shadow: 0 4px 0 #00806A; }
+.th .msg { margin-top: 10px; min-height: 0; }
 .foot { margin-top: 26px; font-size: 12.5px; color: var(--mute); text-align: center; line-height: 1.5; }
 </style>
 </head>
@@ -39,27 +46,32 @@ h1 em { font-style: normal; color: var(--teal-d); }
 <main>
   <div class="top"><div class="brand"><i>🌍</i><span>Geo<b>Quest</b></span></div><div class="lang"><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="tr">TR</button></div></div>
   <span class="chip" id="chip"></span>
+  <p class="prob" id="p"></p>
   <h1 id="q"></h1>
   <div class="opts" id="opts"></div>
   <p class="msg" id="msg"></p>
+  <form class="th" id="thf"><label for="tht" id="thl"></label><textarea id="tht" maxlength="200" rows="3"></textarea><button class="send" id="ths" type="submit"></button><p class="msg" id="thm"></p></form>
   <p class="foot" id="foot"></p>
 </main>
 <script>
 (() => {
-  const TOPIC = 'geoquest-checkin-290898a072';
+  const TOPIC = 'geoquest-mvp-750f0bec80';
   const TX = {
-    en: { chip: '❓ QUESTION FOR YOU', q: 'How would you structure the web app so that I can fix the basic architecture early and keep my MVP <em>really small?</em>',
-      o: ['Feature-based folders (quiz / results / progress)', 'Start with one page + state machine for the quiz flow', 'Data layer first (question pool + API), UI later', 'Something else? Tell me! 🙋'],
+    en: { chip: '❓ QUESTION FOR YOU', p: 'My real problem: too many ideas 💡, no clear path, no structure.', q: 'What is the smartest plan for my MVP by <em>end of January?</em>',
+      o: ['🎯 Capitals quiz only, but really finished &amp; live', '👤 Capitals + account with a simple avatar', '🗺️ First fix the end goal &amp; page structure, then build only capitals', '🧪 End of January is too tight: clickable prototype instead of an app'],
       sent: c => `Thanks! You voted ${c}. Tap another answer to change it.`, sending: 'Sending …', err: 'Could not send. Please try again.',
-      foot: 'Anonymous: only your answer and a random device ID are sent. No right answer, it is a conversation starter.' },
-    de: { chip: '❓ FRAGE AN EUCH', q: 'Wie würdet ihr die Web-App strukturieren, damit ich die Grundarchitektur früh festlegen und mein MVP <em>wirklich klein halten kann?</em>',
-      o: ['Ordner nach Features (Quiz / Ergebnisse / Fortschritt)', 'Mit einer Seite + State Machine für den Quiz-Ablauf starten', 'Erst die Datenschicht (Fragen-Pool + API), UI später', 'Etwas anderes? Sagt es mir! 🙋'],
+      th: '💬 Any other thought? Optional, anonymous', ph: 'e.g. "Park the shop, build the skeleton first"', send: 'Send thought', thok: 'Thanks! Your thought is on the screen. Feel free to send another.',
+      foot: 'Anonymous: only your answer, your thought and a random device ID are sent. No right answer, it is a conversation starter.' },
+    de: { chip: '❓ FRAGE AN EUCH', p: 'Mein eigentliches Problem: zu viele Ideen 💡, kein klarer Weg, keine Struktur.', q: 'Was ist der klügste Plan für mein MVP bis <em>Ende Januar?</em>',
+      o: ['🎯 Nur Hauptstädte-Quiz, dafür richtig fertig &amp; live', '👤 Hauptstädte + Account mit einfachem Avatar', '🗺️ Erst Zielbild &amp; Seitenstruktur festlegen, dann nur Hauptstädte bauen', '🧪 Ende Januar ist zu knapp: Klick-Prototyp statt echter App'],
       sent: c => `Danke! Du hast ${c} gewählt. Tippe eine andere Antwort, um sie zu ändern.`, sending: 'Wird gesendet …', err: 'Senden fehlgeschlagen. Bitte nochmal versuchen.',
-      foot: 'Anonym: Es werden nur deine Antwort und eine zufällige Geräte-ID gesendet. Es gibt keine richtige Antwort, es ist ein Gesprächsanstoß.' },
-    tr: { chip: '❓ SİZE BİR SORU', q: "Özelliklerin temel mimarisini erkenden sabitleyip MVP'mi <em>gerçekten küçük tutabilmem</em> için web uygulamasını nasıl yapılandırırdınız?",
-      o: ['Özelliklere göre klasörler (quiz / sonuçlar / ilerleme)', 'Tek sayfa + quiz akışı için state machine ile başla', 'Önce veri katmanı (soru havuzu + API), arayüz sonra', 'Başka bir şey mi? Söyleyin! 🙋'],
+      th: '💬 Noch ein Gedanke? Optional, anonym', ph: 'z. B. „Shop parken, erst das Grundgerüst bauen“', send: 'Gedanken senden', thok: 'Danke! Dein Gedanke ist auf dem Bildschirm. Gern noch einen schicken.',
+      foot: 'Anonym: Es werden nur deine Antwort, dein Gedanke und eine zufällige Geräte-ID gesendet. Es gibt keine richtige Antwort, es ist ein Gesprächsanstoß.' },
+    tr: { chip: '❓ SİZE BİR SORU', p: 'Asıl sorunum: çok fazla fikir 💡, net bir yol yok, yapı yok.', q: "Ocak sonuna kadar MVP'm için <em>en akıllıca plan</em> ne?",
+      o: ['🎯 Sadece başkentler quizi, ama gerçekten bitmiş ve yayında', '👤 Başkentler + basit avatarlı hesap', '🗺️ Önce nihai hedefi ve sayfa yapısını belirle, sonra sadece başkentleri yap', '🧪 Ocak sonu çok dar: gerçek uygulama yerine tıklanabilir prototip'],
       sent: c => `Teşekkürler! ${c} seçeneğini oyladın. Değiştirmek için başka bir cevaba dokun.`, sending: 'Gönderiliyor …', err: 'Gönderilemedi. Lütfen tekrar dene.',
-      foot: 'Anonim: Yalnızca cevabın ve rastgele bir cihaz kimliği gönderilir. Doğru cevap yok, bu bir sohbet başlatıcı.' }
+      th: '💬 Başka bir düşüncen var mı? İsteğe bağlı, anonim', ph: 'örn. "Mağazayı beklet, önce iskeleti kur"', send: 'Düşünceyi gönder', thok: 'Teşekkürler! Düşüncen ekranda. İstersen bir tane daha gönder.',
+      foot: 'Anonim: Yalnızca cevabın, düşüncen ve rastgele bir cihaz kimliği gönderilir. Doğru cevap yok, bu bir sohbet başlatıcı.' }
   };
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   let id = store.get('gq-voter');
@@ -68,13 +80,16 @@ h1 em { font-style: normal; color: var(--teal-d); }
   const nl = (navigator.language || '').slice(0, 2);
   let lang = ['en', 'de', 'tr'].includes(qp) ? qp : store.get('gq-lang') || (['de', 'tr'].includes(nl) ? nl : 'en');
   if (!TX[lang]) lang = 'en';
-  let choice = store.get('gq-vote-choice'), state = choice ? 'sent' : '';
+  let choice = store.get('gq-mvp-choice'), state = choice ? 'sent' : '', thState = '';
   const msg = document.getElementById('msg');
   function render() {
     const t = TX[lang];
     document.documentElement.lang = lang;
     document.getElementById('chip').textContent = t.chip;
+    document.getElementById('p').textContent = t.p;
     document.getElementById('q').innerHTML = t.q;
+    document.getElementById('thl').textContent = t.th; document.getElementById('tht').placeholder = t.ph; document.getElementById('ths').textContent = t.send;
+    const thm = document.getElementById('thm'); thm.className = 'msg' + (thState === 'ok' ? ' ok' : thState === 'err' ? ' err' : ''); thm.textContent = thState === 'ok' ? t.thok : thState === 'err' ? t.err : thState === 'sending' ? t.sending : '';
     document.getElementById('foot').textContent = t.foot;
     document.getElementById('opts').innerHTML = t.o.map((o, i) => `<button class="opt${choice === 'ABCD'[i] ? ' on' : ''}" data-c="${'ABCD'[i]}"><em>${'ABCD'[i]}</em>${o}</button>`).join('');
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
@@ -88,8 +103,20 @@ h1 em { font-style: normal; color: var(--teal-d); }
     try {
       const r = await fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: id + '|' + c });
       if (!r.ok) throw new Error(r.status);
-      store.set('gq-vote-choice', c); state = 'sent';
+      store.set('gq-mvp-choice', c); state = 'sent';
     } catch (err) { state = 'err'; }
+    render();
+  });
+  document.getElementById('thf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const ta = document.getElementById('tht'), text = ta.value.replace(/\s+/g, ' ').trim().slice(0, 200);
+    if (!text || thState === 'sending') return;
+    thState = 'sending'; render();
+    try {
+      const r = await fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: id + '|T|' + text });
+      if (!r.ok) throw new Error(r.status);
+      ta.value = ''; thState = 'ok';
+    } catch (err) { thState = 'err'; }
     render();
   });
   render();
